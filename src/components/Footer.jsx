@@ -1,0 +1,1 @@
+export default function Footer(){return (<footer><div className="w"><span>{"© 2026 Saptarshi Dhibar"}</span><span className="sig" style={{"fontSize": "20px"}}>{"Saptarshi"}</span><a href="https://www.linkedin.com/in/saptarshi-dhibar-28a182328/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></footer>);}
