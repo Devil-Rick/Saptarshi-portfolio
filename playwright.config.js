@@ -1,7 +1,10 @@
-import { defineConfig } from '@playwright/test';
+import { defineConfig } from "@playwright/test";
 export default defineConfig({
-  testDir: './tests',
-  fullyParallel: false,
-  use: { baseURL: 'http://127.0.0.1:5173', headless: true },
-  webServer: { command: 'npm run dev -- --port 5173 --strictPort', url: 'http://127.0.0.1:5173', reuseExistingServer: !process.env.CI },
+  testDir: "./tests",
+  use: { baseURL: "http://127.0.0.1:4173", reducedMotion: "reduce" },
+  webServer: {
+    command: "npm run preview -- --strictPort",
+    url: "http://127.0.0.1:4173",
+    reuseExistingServer: !process.env.CI,
+  },
 });

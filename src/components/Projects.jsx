@@ -1,67 +1,155 @@
-import { useLayoutEffect, useRef, useState } from 'react';
-import { projects, filters, matchesFilter } from '../data';
-import ProjectArtwork from './ProjectArtwork';
-
-export function Tags({ values }) {
-  return <div className="tg2">{values.map(value => <span key={value}>{value}</span>)}</div>;
-}
-
-export function ProjectGrid({ indices, onOpen, showArtwork = false }) {
-  return <div className="g3 grid grid-cols-1 min-[641px]:grid-cols-2 min-[1001px]:grid-cols-3 gap-[18px] items-stretch">
-    {indices.map(index => {
-      const p = projects[index];
-      return <article key={index} className="card pc rv" tabIndex={0} role="button" aria-label={`View details: ${p[0]}`}
-        onClick={() => onOpen(indices, index)} onKeyDown={event => {
-          if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onOpen(indices, index); }
-        }}>
-        <div className={showArtwork ? 'v project-cover' : `v v${p[5]}`}>
-          {showArtwork && <ProjectArtwork index={index} />}
-          {p[9] && <span className="per">{p[9]}</span>}
-        </div>
-        <div className="pb"><span className={`org o-${p[7]}`}><i />{p[6]}</span>
-          <h3>{p[0]}</h3><p>{p[3]}</p><Tags values={p[4]} />
-          <div className="mt"><span>{p[2]}</span><span className="go">Details →</span></div>
-        </div>
-      </article>;
-    })}
-  </div>;
-}
-
-export function ProjectBrowser({ onOpen }) {
-  const [filter, setFilter] = useState('all');
-  const container = useRef(null);
-  const indices = projects.flatMap((p, i) => matchesFilter(p, filter) ? [i] : []);
-  useLayoutEffect(() => {
-    const move = () => {
-      const button = container.current?.querySelector('button.on');
-      const indicator = container.current?.querySelector('.seg-ind');
-      if (button && indicator) {
-        indicator.style.width = `${button.offsetWidth}px`;
-        indicator.style.height = `${button.offsetHeight}px`;
-        indicator.style.transform = `translate(${button.offsetLeft}px, ${button.offsetTop}px)`;
-      }
+import { useState, useEffect, useRef } from "react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { projects, filters, matchesFilter } from "../data";
+import { github } from "../pages/Home";
+const art = {
+  8: ["postwave", "Draft editor connected to a review step"],
+  0: ["gateway", "One gateway branching to three model providers"],
+  2: ["rag", "Documents transformed into vectors for inference"],
+};
+const repos = {
+  8: github + "/AI-Linkedin-Generator",
+  7: github + "/Saptarshi-portfolio",
+};
+const order = [8, 0, 2, 1, 3, 4, 5, 6, 9, 10, 7];
+function Study({ items, start, close }) {
+  const [pos, set] = useState(start),
+    ref = useRef();
+  const index = items[pos],
+    [title, , goal, summary, stack, , org, , details, date] = projects[index];
+  const step = (delta) => set((pos + delta + items.length) % items.length);
+  useEffect(() => {
+    const dialog = ref.current,
+      trigger = document.activeElement;
+    dialog.showModal();
+    return () => {
+      dialog.close();
+      trigger?.focus({ preventScroll: true });
     };
-    move();
-    const observer = new ResizeObserver(move);
-    observer.observe(container.current);
-    document.fonts?.ready.then(move);
-    return () => observer.disconnect();
-  }, [filter]);
-  return <>
-    <div className="tb"><div ref={container} className="seg" role="group" aria-label="Filter projects" onKeyDown={event => {
-      if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
-      event.preventDefault();
-      let i = filters.findIndex(([id]) => id === filter);
-      i = event.key === 'Home' ? 0 : event.key === 'End' ? filters.length - 1 : (i + (event.key === 'ArrowRight' ? 1 : -1) + filters.length) % filters.length;
-      setFilter(filters[i][0]);
-      container.current.querySelectorAll('button')[i].focus();
-    }}>
-      <span className="seg-ind" aria-hidden="true" />
-      {filters.map(([id, label]) => <button key={id} type="button" aria-pressed={filter === id} className={filter === id ? 'on' : ''} onClick={() => setFilter(id)}>
-        {label}<em>{projects.filter(p => matchesFilter(p, id)).length}</em>
-      </button>)}
-    </div></div>
-    <p className="cnt" aria-live="polite">Showing {indices.length} of {projects.length} projects</p>
-    <ProjectGrid indices={indices} onOpen={onOpen} showArtwork />
-  </>;
+  }, []);
+  useEffect(() => {
+    ref.current.scrollTop = 0;
+  }, [pos]);
+  return (
+    <dialog
+      ref={ref}
+      aria-labelledby="title"
+      onCancel={(e) => {
+        e.preventDefault();
+        close();
+      }}
+      onClick={(e) => {
+        if (e.target === ref.current) close();
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "ArrowLeft") step(-1);
+        if (e.key === "ArrowRight") step(1);
+      }}
+    >
+      <article>
+        <div className="spread">
+          <small>
+            {org} {date}
+          </small>
+          <button aria-label="Close" onClick={close}>
+            <X />
+          </button>
+        </div>
+        <div aria-live="polite">
+          <h2 id="title">{title}</h2>
+          <strong>{goal}</strong>
+          <p>{summary}</p>
+          <h3>My contribution</h3>
+          <ul>
+            {details.map((d) => (
+              <li key={d}>{d}</li>
+            ))}
+          </ul>
+          <small>{stack.join(" · ")}</small>
+        </div>
+        <div className="spread">
+          {repos[index] ? (
+            <a className="link" href={repos[index]}>
+              Repository ↗
+            </a>
+          ) : (
+            <span>Professional work</span>
+          )}
+          {items.length > 1 && (
+            <div>
+              <button aria-label="Previous project" onClick={() => step(-1)}>
+                <ChevronLeft />
+              </button>
+              {pos + 1} / {items.length}
+              <button aria-label="Next project" onClick={() => step(1)}>
+                <ChevronRight />
+              </button>
+            </div>
+          )}
+        </div>
+      </article>
+    </dialog>
+  );
+}
+export default function Projects() {
+  const [filter, setFilter] = useState("all"),
+    [selected, select] = useState(null);
+  const items = order.filter((i) => matchesFilter(projects[i], filter));
+  return (
+    <section id="projects" tabIndex={-1}>
+      <span id="work" />
+      <small>01 / Portfolio</small>
+      <div className="spread">
+        <h2>Selected projects</h2>
+        <div className="choices">
+          {filters.map(([id, name]) => (
+            <button
+              key={id}
+              aria-pressed={filter === id}
+              onClick={() => setFilter(id)}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="showcase" data-filter={filter}>
+        {items.map((i, j) => {
+          const [title, , goal, summary, stack, , org] = projects[i];
+          return (
+            <article
+              key={i}
+              className={art[i] ? "feature " + art[i][0] : "row"}
+            >
+              {art[i] && (
+                <img
+                  loading="lazy"
+                  width="768"
+                  height="512"
+                  src={"/art/" + art[i][0] + ".webp"}
+                  alt={"Concept illustration · " + art[i][1]}
+                />
+              )}
+              <div>
+                <small>{org}</small>
+                <h3>
+                  <button onClick={() => select(j)}>
+                    {title}
+                    <ArrowUpRight />
+                  </button>
+                </h3>
+                {art[i] && <p>{summary}</p>}
+                <div className="tech">
+                  {art[i] ? stack.join("  /  ") : goal}
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+      {selected !== null && (
+        <Study items={items} start={selected} close={() => select(null)} />
+      )}
+    </section>
+  );
 }
