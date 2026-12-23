@@ -1,0 +1,238 @@
+header,
+[data-pal="daylight"] header {
+  width: min(91%, 1350px);
+  margin: 16px auto 0;
+  top: 12px;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  border: 1px solid var(--bd);
+  border-radius: 16px;
+  box-shadow: 0 10px 36px #0002;
+}
+header .w {
+  padding: 0 22px;
+}
+header nav {
+  min-height: 64px;
+}
+header nav .lg i {
+  background: transparent;
+  font: 700 28px var(--d);
+  letter-spacing: -0.09em;
+  color: var(--fg);
+}
+header nav .lg i:after {
+  content: ".";
+  color: var(--gold);
+  position: absolute;
+  margin-left: 45px;
+}
+header nav .lg span {
+  display: none;
+}
+header nav .nl a.nk {
+  padding-inline: 13px;
+}
+header .btn.hire {
+  background: var(--surf);
+  color: var(--fg);
+  min-height: 40px;
+  padding: 9px 16px;
+}
+header .mb,
+header .tgl {
+  width: 44px;
+  height: 44px;
+}
+header nav .nl.open {
+  max-height: calc(100dvh - 100px);
+  overflow: auto;
+  border-radius: 12px;
+}
+.orbit {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  mask-image: linear-gradient(transparent, #000 13%, #000 82%, transparent);
+}
+.scene img,
+.scene svg {
+  position: absolute;
+  width: 100%;
+  height: auto;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  translate: var(--x, 0) var(--y, 0);
+  transition: translate 0.55s var(--ease);
+}
+.scene img {
+  mask-image: linear-gradient(90deg, transparent 10%, #000 62%);
+}
+.scene svg {
+  translate: calc(var(--x, 0) * 1.45) calc(var(--y, 0) * 1.45);
+  fill: none;
+  stroke: #abfffa;
+  stroke-width: 2;
+  stroke-dasharray: 5 26 56 414;
+  animation: send 12s linear infinite;
+  filter: drop-shadow(0 0 6px #29dfff);
+}
+.scene circle {
+  fill: white;
+  stroke: none;
+  animation: pulse 3.6s ease infinite;
+}
+@keyframes send {
+  to {
+    stroke-dashoffset: -1503;
+  }
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.1;
+    r: 2px;
+  }
+}
+[data-pal="daylight"] .scene {
+  filter: invert(1) hue-rotate(170deg);
+}
+.identity {
+  position: relative;
+  padding: clamp(44px, 4vw, 80px) 0 clamp(52px, 5vw, 90px);
+  width: 53%;
+  animation: fi 0.75s var(--ease);
+}
+.identity h1 {
+  margin: 0;
+  font: 600 clamp(76px, 7.55vw, 126px)/0.91 var(--d);
+  letter-spacing: -0.078em;
+}
+.identity h1 span,
+.identity h2 span {
+  color: var(--gold);
+}
+.identity h2 {
+  font: 500 clamp(21px, 2vw, 32px)/1.2 var(--d);
+  letter-spacing: -0.04em;
+  margin: 24px 0 0;
+}
+.identity .lead {
+  margin: 14px 0 24px;
+  max-width: 48ch;
+  line-height: 1.55;
+}
+.identity .btn:not(.p) {
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+}
+#home .mq {
+  margin: 0;
+  padding: 17px 0;
+}
+#home .mq span {
+  border: 0;
+  background: none;
+  font: 500 15px var(--m);
+  padding: 0 16px;
+}
+.mq span:before {
+  content: "+";
+  margin-right: 28px;
+  color: var(--gold);
+}
+#home .sec {
+  padding-top: 0;
+  margin-top: clamp(36px, 4vw, 70px);
+}
+#home .sbar {
+  background: transparent;
+  border-inline: none;
+  border-radius: 0;
+}
+#home .sbar > div {
+  padding: 20px;
+}
+#home .ab2 {
+  grid-template-columns: 1.35fr 1fr;
+}
+#home .code {
+  margin-top: 24px;
+}
+@media (min-width: 1800px) {
+  .scene img,
+  .scene svg {
+    width: 1800px;
+  }
+}
+@media (max-width: 1050px) {
+  .scene img,
+  .scene svg {
+    width: 115%;
+    left: 47%;
+  }
+  .identity .lead {
+    font-size: 15px;
+  }
+  #home .ab2 {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 700px) {
+  header .w {
+    padding: 0 13px;
+  }
+  header nav {
+    min-height: 56px;
+  }
+  .identity {
+    width: 100%;
+    padding: 38px 0 0;
+  }
+  .identity h1 {
+    font-size: clamp(60px, 16vw, 80px);
+  }
+  .identity h2 {
+    margin-top: 17px;
+    font-size: clamp(19px, 5.3vw, 28px);
+  }
+  .identity .lb {
+    font-size: 10px;
+    margin-bottom: 18px;
+  }
+  .identity .lead {
+    margin: 12px 0 19px;
+  }
+  .identity .btn {
+    padding: 10px 15px;
+  }
+  .orbit {
+    padding-bottom: 76vw;
+  }
+  .scene {
+    top: auto;
+    height: 72vw;
+    mask-image: linear-gradient(transparent, #000 10%, #000 80%, transparent);
+  }
+  .scene img {
+    width: 100%;
+    left: 50%;
+    top: 53%;
+    mask-image: none;
+  }
+  .scene svg {
+    width: 192.3%;
+    left: 3.85%;
+    top: 53%;
+  }
+  #home .mq span {
+    font-size: 13px;
+  }
+  #home .sbar > div {
+    padding: 14px;
+  }
+}

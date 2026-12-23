@@ -34,8 +34,8 @@ test('all pages, project filters, modal keyboard navigation and history work', a
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Building reliable AI');
-  await page.locator('nav').getByRole('link', { name: 'Work', exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Saptarshi Dhibar');
+  await page.locator('nav').getByRole('link', { name: 'Projects', exact: true }).click();
   await expect(page.locator('.cnt')).toHaveText('Showing 11 of 11 projects');
   await page.getByRole('button', { name: 'Personal', exact: false }).click();
   await expect(page.locator('.cnt')).toHaveText('Showing 4 of 11 projects');
@@ -89,7 +89,7 @@ test('mobile navigation, layout, focus trap, and reduced motion', async ({ page 
   const menu = page.getByRole('button', { name: 'Open menu' });
   await menu.click();
   await expect(page.getByRole('button', { name: 'Close menu' })).toHaveAttribute('aria-expanded', 'true');
-  await page.locator('nav').getByRole('link', { name: 'Work', exact: true }).click();
+  await page.locator('nav').getByRole('link', { name: 'Projects', exact: true }).click();
   await expect(menu).toHaveAttribute('aria-expanded', 'false');
   await page.getByRole('button', { name: 'View details: Enterprise AI gateway' }).click();
   await page.keyboard.press('Shift+Tab');

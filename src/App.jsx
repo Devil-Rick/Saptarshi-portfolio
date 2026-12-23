@@ -14,7 +14,7 @@ const pages = { home: Home, work: Work, about: About, experience: Experience, co
 const readPage = () => Object.hasOwn(pages, location.hash.slice(1)) ? location.hash.slice(1) : 'home';
 const readTheme = () => {
   try { const saved = localStorage.getItem('pal'); if (saved) return saved === 'daylight' ? 'daylight' : 'graphite'; } catch {}
-  return matchMedia('(prefers-color-scheme:light)').matches ? 'daylight' : 'graphite';
+  return 'graphite';
 };
 
 export default function App() {
