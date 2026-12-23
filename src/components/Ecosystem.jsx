@@ -1,62 +1,95 @@
 import { useState } from "react";
+import { projects } from "../data";
 const layers = [
   [
-    "Python & APIs",
-    "Python · FastAPI · Flask",
-    "The API validates requests and gives clients one entry point to the gateway.",
+    "Python",
+    "Pandas · NumPy · SQL · ETL",
+    "I used Python to reconcile billing records and check data transformations.",
+    6,
   ],
   [
-    "Model access",
-    "LiteLLM · Azure OpenAI",
-    "Classifiers match the request to a model tier before calling a provider.",
+    "FastAPI",
+    "REST APIs · Flask · Redis",
+    "I use FastAPI to connect the PostWave editor to its generation and refinement workflows.",
+    8,
   ],
   [
-    "Agentic AI",
-    "MCP · A2A · LangGraph",
-    "Agents discover tools and coordinate actions. In PostWave, a graph coordinates draft generation and review.",
+    "LLMs",
+    "LiteLLM · Azure OpenAI · Model routing",
+    "I designed classifiers that route requests across model tiers.",
+    0,
   ],
   [
-    "Retrieval",
-    "Milvus · Azure AI Search",
-    "Find relevant passages and rerank them before passing context to a model.",
+    "RAG",
+    "Milvus · Azure AI Search · Embeddings",
+    "I prototyped ingestion, vector retrieval, reranking and context injection.",
+    2,
   ],
   [
-    "Data & caching",
-    "SQL · Redis · Pandas",
-    "Database checks validate records. A cache can avoid repeating expensive lookups.",
+    "MCP",
+    "MCP · A2A · Agent discovery",
+    "I built server registration, access controls and agent discovery.",
+    1,
   ],
   [
-    "Infrastructure",
-    "Docker · Kubernetes · Azure Container Registry",
-    "Containers package API and model services for repeatable deployment.",
+    "Docker",
+    "Kubernetes · Azure Container Registry · CI/CD",
+    "I monitored Docker worker CPU and memory while measuring routing throughput and latency.",
+    3,
   ],
   [
-    "Reliability",
-    "Pytest · Regression tests · Load testing",
-    "Compare outputs with baselines and monitor latency under concurrent requests.",
+    "Evaluation",
+    "Pytest · Selenium · Regression testing",
+    "I built a Pytest framework with reusable fixtures and regression baselines for backend data.",
+    4,
   ],
 ];
-export default function Ecosystem() {
-  const [active, set] = useState(0);
-  const [title, tools, note] = layers[active];
+export default function Ecosystem({ onOpen }) {
+  const [active, set] = useState(null);
+  const [title, tools, note, project] = layers[active] || [];
   return (
-    <div className="ecosystem">
-      <div className="modules">
+    <div
+      className="ecosystem"
+      onKeyDown={(e) => {
+        if (e.key === "Escape") set(null);
+      }}
+    >
+      <h2>Technology Map</h2>
+      <div className="modules" role="group" aria-label="Explore technologies">
+        <svg
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path d="M10 28H90Q94 28 94 44V72H10" />
+        </svg>
         {layers.map(([name], i) => (
-          <button key={name} aria-pressed={active === i} onClick={() => set(i)}>
-            <span>0{i + 1}</span>
+          <button
+            key={name}
+            style={{ "--pos": [10, 39, 70, 94, 67, 39, 10][i] + "%" }}
+            aria-pressed={active === i}
+            aria-controls="layer-explanation"
+            onClick={() => set(active === i ? null : i)}
+          >
             {name}
           </button>
         ))}
       </div>
-      <div className="module-detail" aria-live="polite">
-        <div key={title}>
-          <small>Layer 0{active + 1} / 07</small>
-          <h3>{title}</h3>
-          <strong>{tools}</strong>
-          <p>{note}</p>
-          <a href="/ai-lab/">Trace a workflow in AI Lab ↗</a>
-        </div>
+      <div id="layer-explanation" className="module-detail" aria-live="polite">
+        {title && (
+          <div key={title}>
+            <h3>{title}</h3>
+            <strong>{tools}</strong>
+            <p>{note}</p>
+            <button
+              className="btn"
+              aria-haspopup="dialog"
+              onClick={() => onOpen([project], project)}
+            >
+              View {projects[project][0]} ↗
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

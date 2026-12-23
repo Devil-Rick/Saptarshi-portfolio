@@ -76,7 +76,7 @@ test('theme persists, PDF downloads, and LinkedIn points to the supplied profile
   await page.locator('#n').fill('   ');
   await page.locator('#e').fill('example@example.com');
   await page.locator('#m').fill('   ');
-  await page.getByRole('button', { name: 'Send message' }).click();
+  await page.getByRole('button', { name: 'Open email draft' }).click();
   await expect(page.getByRole('status')).toHaveText('Please enter your name and a message.');
 });
 

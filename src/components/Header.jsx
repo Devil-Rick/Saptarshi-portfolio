@@ -1,3 +1,4 @@
+import { Icon, resume } from "./ProfileParts";
 import { routes } from "../routes";
 export default function Header({
   theme,
@@ -6,13 +7,32 @@ export default function Header({
   setMenuOpen,
   page,
 }) {
+  const profile = ["about", "contact", "experience"].includes(page);
   return (
     <header>
       <div className="w">
         <nav aria-label="Main">
           <a className="lg" href="/">
-            <i>{"SD"}</i>
-            <span>{"Saptarshi Dhibar"}</span>
+            {profile ? (
+              <>
+                <b className="signature">
+                  S<span>D</span>
+                </b>
+                {page !== "contact" && (
+                  <div>
+                    Saptarshi Dhibar
+                    {page === "experience" && (
+                      <small>Python & AI Engineer</small>
+                    )}
+                  </div>
+                )}
+              </>
+            ) : (
+              <>
+                <i>SD</i>
+                <span>Saptarshi Dhibar</span>
+              </>
+            )}
           </a>
           <ul className={"nl" + (menuOpen ? " open" : "")} id="nl">
             <li className="ind" aria-hidden="true"></li>
@@ -37,11 +57,21 @@ export default function Header({
               aria-label="Switch between dark and light mode"
               title="Dark / light"
             >
-              {"◐"}
+              {profile ? (
+                <Icon name={theme === "daylight" ? "moon" : "sun"} />
+              ) : (
+                "◐"
+              )}
             </button>
-            <a className="btn p hire" href="/contact/">
-              {"Hire me"}
-            </a>
+            {profile ? (
+              <a className="btn cv" href={resume} download>
+                Resume <Icon name={page === "experience" ? "download" : "up"} />
+              </a>
+            ) : (
+              <a className="btn p hire" href="/contact/">
+                {"Hire me"}
+              </a>
+            )}
             <button
               className={"mb" + (menuOpen ? " on" : "")}
               id="mb"

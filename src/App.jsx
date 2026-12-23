@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
+import { ProfileFooter } from "./components/ProfileParts";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import ProjectModal from "./components/ProjectModal";
@@ -10,9 +11,7 @@ import Experience from "./pages/Experience";
 import Contact from "./pages/Contact";
 import { useVisualEffects } from "./effects";
 
-import Lab from "./pages/Lab";
 const pages = {
-  lab: Lab,
   home: Home,
   work: Work,
   about: About,
@@ -121,13 +120,14 @@ export default function App({ initialPage = "home" }) {
       note.textContent = "Please enter your name and a message.";
       return;
     }
-    const topic = form.querySelector('input[name="t"]:checked')?.value || "";
+    const topic = form.elements.namedItem("t")?.value || "";
     note.textContent = "Opening your email app to send this message.";
     window.location.href = `mailto:saptarshidhibar422@gmail.com?subject=${encodeURIComponent(`${topic} – ${name}`)}&body=${encodeURIComponent(`${message}\n\n${name}\n${email}`)}`;
   };
   const Page = pages[page];
+  const profile = ["about", "contact", "experience"].includes(page);
   return (
-    <>
+    <div className={profile ? "folio " + page : undefined}>
       <a
         className="skip-link"
         href="#main-content"
@@ -169,7 +169,7 @@ export default function App({ initialPage = "home" }) {
           onClose={() => setSelection(null)}
         />
       )}
-      <Footer />
-    </>
+      {profile ? <ProfileFooter page={page} /> : <Footer />}
+    </div>
   );
 }

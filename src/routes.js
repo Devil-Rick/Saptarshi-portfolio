@@ -11,12 +11,6 @@ export const routes = {
     "AI and Python Projects | Saptarshi Dhibar",
     "Explore PostWave AI, enterprise gateway routing, RAG prototypes, agent connectivity and Python automation projects by Saptarshi Dhibar.",
   ],
-  lab: [
-    "/ai-lab/",
-    "AI Lab",
-    "Interactive AI Lab | Saptarshi Dhibar",
-    "Experiment with model routing, document retrieval and agent workflows in three interactive AI simulations by Saptarshi Dhibar.",
-  ],
   about: [
     "/about/",
     "About",

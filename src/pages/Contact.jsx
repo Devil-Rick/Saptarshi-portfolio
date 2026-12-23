@@ -1,131 +1,75 @@
-import { ProjectGrid, ProjectBrowser } from "../components/Projects";
-export default function Contact({ onOpen, onSubmit }) {
+import { channels, Icon } from "../components/ProfileParts";
+export default function Contact({ onSubmit }) {
   return (
-    <section className="view" id="contact" data-t="Contact – Saptarshi Dhibar">
-      <div className="w" style={{ paddingTop: "clamp(40px,5vw,80px)" }}>
-        {"\n  "}
-        <div className="sh">
-          <div>
-            <p className="lb">
-              <i></i>
-              {"Contact"}
-            </p>
-            <h1 className="h1">
-              {"Let’s build something "}
-              <span className="g">{"solid."}</span>
-            </h1>
-            <p className="lead">
-              {
-                "Working on AI, hiring for a team or just want to talk shop? The form opens a draft in your email app. Send it there and I’ll get back to you."
-              }
-            </p>
-          </div>
-        </div>
-        {"\n  "}
-        <div className="ct">
-          {"\n    "}
-          <div className="card pad">
-            <h2 className="h2">{"Get in touch"}</h2>
-            <a className="mail" href="mailto:saptarshidhibar422@gmail.com">
-              {"saptarshidhibar422@gmail.com"}
+    <section className="view" id="contact">
+      <div className="reach">
+        <div className="kicker">Contact</div>
+        <h1>
+          Let’s build
+          <br />
+          <span>something.</span>
+        </h1>
+        <p>
+          Have a project, idea, or opportunity in mind? I’d love to hear from
+          you. Reach out through any of the channels below or send a message.
+        </p>
+        <div className="channels">
+          {channels.map(([name, url, icon]) => (
+            <a
+              key={icon}
+              className={icon === "document" ? "dlb" : undefined}
+              href={url}
+              download={icon === "document" || undefined}
+            >
+              <Icon name={icon} />
+              {name}
+              <Icon name="arrow" />
             </a>
-            <ul className="fc">
-              <li>
-                <span>{"Availability"}</span>
-                <b>{"Open to conversations"}</b>
-              </li>
-              <li>
-                <span>{"Phone"}</span>
-                <b>
-                  <a href="tel:+918016323773">{"+91 80163 23773"}</a>
-                </b>
-              </li>
-              <li>
-                <span>{"Location"}</span>
-                <b>{"Pune, India (IST)"}</b>
-              </li>
-              <li>
-                <span>{"Focus"}</span>
-                <b>{"AI platforms and automation"}</b>
-              </li>
-            </ul>
-            <div className="row">
-              <a
-                className="btn"
-                href="https://www.linkedin.com/in/saptarshi-dhibar-28a182328/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {"LinkedIn"}
-              </a>
-              <a className="btn" href="https://github.com/Devil-Rick">
-                GitHub
-              </a>
-              <a
-                className="btn p dlb"
-                href="/Saptarshi_Dhibar_Resume.pdf"
-                download="Saptarshi_Dhibar_Resume.pdf"
-              >
-                {"↓ Download resume"}
-              </a>
-              <a className="btn" href="tel:+918016323773">
-                {"Call me"}
-              </a>
-            </div>
-          </div>
-          {"\n    "}
-          <form className="card pad frm" id="cf" onSubmit={onSubmit}>
-            <h2 className="h2">{"Send a message"}</h2>
-            <label htmlFor="n">{"Your name"}</label>
-            <input id="n" required autoComplete="name" />
-            <label htmlFor="e">{"Email address"}</label>
-            <input id="e" type="email" required autoComplete="email" />
-            {"\n      "}
-            <label>{"What is this about?"}</label>
-            <div className="opts">
-              <label>
-                <input
-                  type="radio"
-                  name="t"
-                  value="Opportunity"
-                  defaultChecked
-                />
-                <span>{"An opportunity"}</span>
-              </label>
-              <label>
-                <input type="radio" name="t" value="Collaboration" />
-                <span>{"Collaboration"}</span>
-              </label>
-              <label>
-                <input type="radio" name="t" value="Consulting" />
-                <span>{"Consulting"}</span>
-              </label>
-              <label>
-                <input type="radio" name="t" value="Hello" />
-                <span>{"Just saying hello"}</span>
-              </label>
-            </div>
-            {"\n      "}
-            <label htmlFor="m">{"Message"}</label>
-            <textarea
-              id="m"
-              required
-              placeholder="Tell me a little about what you have in mind."
-            ></textarea>
-            <button className="btn p" type="submit">
-              {"Send message"}
-            </button>
-            <p
-              id="note"
-              role="status"
-              className="mu"
-              style={{ margin: "14px 0 0", fontSize: "14px" }}
-            ></p>
-          </form>
-          {"\n  "}
+          ))}
         </div>
-        {"\n"}
+        <a className="phone" href="tel:+918016323773">
+          +91 80163 23773
+        </a>
       </div>
+      <form id="cf" onSubmit={onSubmit}>
+        <h2>Send a message</h2>
+        <label>
+          Name
+          <input id="n" required autoComplete="name" placeholder="Your name" />
+        </label>
+        <label>
+          Email
+          <input
+            id="e"
+            type="email"
+            required
+            autoComplete="email"
+            placeholder="Your email address"
+          />
+        </label>
+        <label>
+          Topic
+          <select name="t">
+            <option>Let’s discuss a project</option>
+            <option value="Opportunity">An opportunity</option>
+            <option>Collaboration</option>
+            <option>Consulting</option>
+            <option value="Hello">Just saying hello</option>
+          </select>
+        </label>
+        <label>
+          Message
+          <textarea
+            id="m"
+            required
+            placeholder="Tell me a bit about what you have in mind…"
+          />
+        </label>
+        <button className="btn p" type="submit">
+          Open email draft <Icon name="up" />
+        </button>
+        <p id="note" role="status" />
+      </form>
     </section>
   );
 }

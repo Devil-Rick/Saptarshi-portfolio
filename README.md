@@ -1,6 +1,6 @@
 # Saptarshi Dhibar · Portfolio V3
 
-React, Vite and Cloudflare Workers static assets. [Feature inventory](FEATURES.md) compares the original site with this branch. The original five views remain separate and the sixth is an interactive Lab. The Lab uses local examples and no credentials. Contact opens a draft in the visitor's default mail client.
+React, Vite and Cloudflare Workers static assets. [Feature inventory](FEATURES.md) compares the original site with this branch. Each of the five views has its own prerendered page. Contact opens a draft in the visitor's default mail client.
 
 ## Run in Docker
 
@@ -29,12 +29,11 @@ Open http://127.0.0.1:4173/. The preview serves the compiled site. For live edit
 |---|---|---|
 | Home | / | /#home |
 | Projects | /projects/ | /#work |
-| AI Lab | /ai-lab/ | /#lab |
 | About | /about/ | /#about |
 | Experience | /experience/ | /#experience |
 | Contact | /contact/ | /#contact |
 
-src/routes.js defines paths and metadata. The build renders a separate index.html per path, then hydrates the selected view. Normal internal clicks use browser history and View Transitions when available. Direct visits and new tabs can load independently. Hash aliases resolve on the client. The sitemap contains the six canonical paths.
+src/routes.js defines paths and metadata. The build renders a separate index.html per path, then hydrates the selected view. Normal internal clicks use browser history and View Transitions when available. Direct visits and new tabs can load independently. Hash aliases resolve on the client. The sitemap contains the five canonical paths.
 
 scripts/prerender.mjs uses SITE_URL or the current workers.dev origin for canonical, social and schema URLs, robots.txt and sitemap.xml. Set SITE_URL to the HTTPS origin before building and testing for a new domain. Keep wrangler.jsonc configured with the dist assets directory and 404-page handling. Run `npx wrangler dev --local` to check the routes locally. Production releases require separate approval.
 
@@ -48,6 +47,6 @@ Home and the four featured project images are generated concept illustrations. R
 | postwave.webp, gateway.webp, retrieval.webp, agents.webp | Approximately 3:2 project covers | concepts in src/components/Projects.jsx |
 | social.png | 1200 × 630 share preview | Run node scripts/generate-social-preview.mjs with the compiled preview on 4173 and then rebuild |
 
-The SD monogram in src/pages/About.jsx can be replaced with an authorized portrait. The introduction video remains the original coming-soon placeholder. The PDF is public/Saptarshi_Dhibar_Resume.pdf.
+The About, Experience and Contact backgrounds are separate WebP illustrations in `public/art/`. Each has a smaller mobile version. The SD sculpture is part of the About artwork. The PDF is public/Saptarshi_Dhibar_Resume.pdf.
 
-Run `node scripts/review.mjs` alongside the preview in the same container to capture the six pages at six widths. The script uses reduced motion for consistent captures and checks content bounds and diagram intersections. Animated interactions are tested separately. Output is in review-v3/ and excluded from Git. The pre-existing review/ directory contains V2 reference captures.
+Run `node scripts/review.mjs` alongside the preview in the same container to capture the five pages at six widths. The script uses reduced motion for consistent captures and checks content bounds. Animated interactions are tested separately. Output is in review-v3/ and excluded from Git. The pre-existing review/ directory contains V2 reference captures.

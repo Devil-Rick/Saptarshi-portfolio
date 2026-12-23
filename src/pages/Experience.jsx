@@ -1,323 +1,130 @@
-import { ProjectGrid, ProjectBrowser } from "../components/Projects";
-export default function Experience({ onOpen, onSubmit }) {
+import { useState } from "react";
+import { roles } from "../career";
+
+const overview = [
+  [
+    "2026 — Present",
+    "I build AI services that connect applications to language models, tools and knowledge sources through a shared gateway.",
+    [
+      [
+        "LLM gateways",
+        "I used LiteLLM to integrate multiple providers behind OpenAI-compatible APIs and designed routing across Fast, Smart and Power tiers.",
+      ],
+      [
+        "MCP & A2A",
+        "I built secure MCP server registration and agent discovery based on capabilities and connection metadata.",
+      ],
+      [
+        "RAG pipelines",
+        "I prototyped document ingestion, vector retrieval and reranking with Azure AI Search and Milvus.",
+      ],
+    ],
+  ],
+  [
+    "2022 — 2026",
+    "I worked on QA automation and AI-assisted testing at Infosys in Pune, focusing on backend validation and billing data.",
+    [
+      [
+        "Test automation",
+        "I built a Python and Pytest framework covering 110+ automated cases with reusable fixtures and regression baselines.",
+      ],
+      [
+        "AI-assisted testing",
+        "I generated and reviewed 150+ test cases, checking for errors and duplicates before adding them to the suite.",
+      ],
+      [
+        "Data quality",
+        "I used Pandas and SQL to verify billing transformations and cut escaped data defects by 25%.",
+      ],
+    ],
+  ],
+  [
+    "2020 — 2021",
+    "I worked remotely on data preparation, exploratory analysis and model deployment at Innomatics Research Labs.",
+    [
+      [
+        "Data preparation",
+        "I cleaned and validated 50,000+ records using Pandas and NumPy. Reusable ETL scripts cut preprocessing time by 25%.",
+      ],
+      [
+        "Analysis",
+        "I used SQL to investigate anomalies and prepared visual reports with Matplotlib and Seaborn.",
+      ],
+      [
+        "Deployment",
+        "I deployed machine learning models through Flask and verified the data flow and outputs.",
+      ],
+    ],
+  ],
+];
+export default function Experience() {
+  const [active, set] = useState(0);
   return (
-    <section
-      className="view"
-      id="experience"
-      data-t="Experience – Saptarshi Dhibar"
-    >
-      <div className="w" style={{ paddingTop: "clamp(40px,5vw,80px)" }}>
-        {"\n  "}
-        <div className="sh">
-          <div>
-            <p className="lb">{"where I’ve worked"}</p>
-            <h1 className="h1">
-              {"Engineering "}
-              <span className="g">{"experience"}</span>
-            </h1>
-            <p className="lead">
-              {
-                "About four years across AI engineering, platform engineering and test automation. Expand each role to explore my contributions."
-              }
-            </p>
-            <div className="row">
-              <a
-                className="btn p dlb"
-                href="/Saptarshi_Dhibar_Resume.pdf"
-                download="Saptarshi_Dhibar_Resume.pdf"
-              >
-                {"↓ Download resume (PDF)"}
-              </a>
-              <a className="btn" href="/contact/">
-                {"Contact me"}
-              </a>
-            </div>
-          </div>
+    <section className="view" id="experience">
+      <div className="career-heading">
+        <h1>Engineering experience</h1>
+        <p>
+          My path from data science and test automation to building reliable AI
+          systems with Python.
+        </p>
+      </div>
+      <div className="career">
+        <div className="roles" role="group" aria-label="Select a role">
+          {roles.map(({ title, org, dates }, i) => (
+            <button
+              key={org}
+              aria-pressed={active === i}
+              aria-controls="contributions"
+              title={dates}
+              onClick={() => set(i)}
+            >
+              <strong>{overview[i][0]}</strong>
+              {title.split(",")[0]}
+            </button>
+          ))}
         </div>
-        {"\n  "}
-        <div className="card sbar" style={{ marginBottom: "34px" }}>
-          <div>
-            <b>{"250+"}</b>
-            <span>{"cases per sprint at Infosys"}</span>
-          </div>
-          <div>
-            <b>{"35+"}</b>
-            <span>{"defects analysed at Infosys"}</span>
-          </div>
-          <div>
-            <b>{"25%"}</b>
-            <span>{"fewer escaped data defects at Infosys"}</span>
-          </div>
-          <div>
-            <b>{"20%"}</b>
-            <span>{"better framework stability at Infosys"}</span>
-          </div>
-        </div>
-        {"\n  "}
-        <div className="tlx">
-          {"\n"}
-          <div className="rw">
-            <span className="dot"></span>
-            <article className="card pad rv">
-              <div className="rh">
-                <div>
-                  <h2
-                    style={{
-                      fontSize: "clamp(20px,1.9vw,28px)",
-                      margin: "0 0 4px",
-                    }}
-                  >
-                    {"AI Software Developer"}
-                  </h2>
-                  <p className="mu" style={{ margin: "0" }}>
-                    {"Rytqlk Technologies"}
-                  </p>
-                </div>
-                <span className="dt">{"Aug 2026 – Present"}</span>
-              </div>
-              <div className="mc">
-                <span>
-                  <b>{"Multi-provider"}</b>
-                  {" LLM gateway"}
-                </span>
-                <span>
-                  <b>{"MCP"}</b>
-                  {" and "}
-                  <b>{"A2A"}</b>
-                  {" integrations"}
-                </span>
-                <span>
-                  <b>{"RAG"}</b>
-                  {" prototypes"}
-                </span>
-                <span>
-                  <b>{"P50 / P90"}</b>
-                  {" load testing"}
-                </span>
-              </div>
-              <details open>
-                <summary>Technical contributions</summary>
-                <ul className="bl">
-                  <li>
-                    {
-                      "Engineered an enterprise AI gateway using Python, FastAPI and LiteLLM, unifying multiple LLM providers (Azure OpenAI and others) behind OpenAI-compatible Chat Completions and Responses APIs."
-                    }
+        <div id="contributions" aria-live="polite">
+          {roles.map(({ title, org, dates, contributions, tools }, i) => (
+            <article key={org} hidden={active !== i}>
+              <h2>{title.split(",")[0]}</h2>
+              <p className="org-name">{org}</p>
+              <p>{overview[i][1]}</p>
+              <ul className="bl">
+                {overview[i][2].map(([name, body]) => (
+                  <li key={name}>
+                    <b>{name}</b> — {body}
                   </li>
-                  <li>
-                    {
-                      "Designed and implemented intelligent model routing across Fast, Smart and Power tiers using regex-based, LLM-based and hybrid classifiers, so each request is matched to the right model."
-                    }
-                  </li>
-                  <li>
-                    {
-                      "Implemented an LLM-powered knowledge classifier that identifies the knowledge a query needs and routes it to relevant knowledge sources."
-                    }
-                  </li>
-                  <li>
-                    {
-                      "Drove MCP server registration and management, adding authentication, credential handling and access controls for secure tool connectivity."
-                    }
-                  </li>
-                  <li>
-                    {
-                      "Built A2A agent discovery and registration using capabilities and connection metadata, preserving advertised invocation endpoints."
-                    }
-                  </li>
-                  <li>
-                    {
-                      "Prototyped RAG pipelines with Azure AI Search and Milvus: document ingestion, chunking, embeddings, vector retrieval, reranking and LLM context injection."
-                    }
-                  </li>
-                  <li>
-                    {
-                      "Built React analytics and cost-governance dashboards covering requests, token usage, model and provider costs, MCP usage and user activity."
-                    }
-                  </li>
-                  <li>
-                    {
-                      "Developed a Python mock-LLM load-testing framework for concurrent requests and routing validation, reporting P50 and P90 latency and throughput while monitoring Docker worker CPU and memory."
-                    }
-                  </li>
-                </ul>
-              </details>
-              <div className="tg2" style={{ marginTop: "20px" }}>
-                <span>{"Python"}</span>
-                <span>{"FastAPI"}</span>
-                <span>{"LiteLLM"}</span>
-                <span>{"MCP"}</span>
-                <span>{"A2A"}</span>
-                <span>{"RAG"}</span>
-                <span>{"Milvus"}</span>
-                <span>{"Azure AI Search"}</span>
-                <span>{"React"}</span>
-                <span>{"Docker"}</span>
-              </div>
-            </article>
-          </div>
-          <div className="rw">
-            <span className="dot"></span>
-            <article className="card pad rv">
-              <div className="rh">
-                <div>
-                  <h2
-                    style={{
-                      fontSize: "clamp(20px,1.9vw,28px)",
-                      margin: "0 0 4px",
-                    }}
-                  >
-                    {"Systems Engineer, QA Automation and AI Testing"}
-                  </h2>
-                  <p className="mu" style={{ margin: "0" }}>
-                    {"Infosys Ltd, Pune"}
-                  </p>
-                </div>
-                <span className="dt">{"Nov 2022 – Jul 2026"}</span>
-              </div>
-              <div className="mc">
-                <span>
-                  <b>{"110+"}</b>
-                  {" automated tests"}
-                </span>
-                <span>
-                  <b>{"150+"}</b>
-                  {" AI-generated cases"}
-                </span>
-                <span>
-                  <b>{"30%"}</b>
-                  {" less manual effort"}
-                </span>
-                <span>
-                  <b>{"25%"}</b>
-                  {" fewer escaped defects"}
-                </span>
-              </div>
+                ))}
+              </ul>
               <details>
-                <summary>Technical contributions</summary>
-                <ul className="bl">
-                  <li>
-                    {
-                      "Designed and built a Python and Pytest automation framework from scratch for backend output and data validation, with reusable fixtures, parameterized datasets, expected-vs-actual assertions and regression baselines across 110+ automated test cases."
-                    }
-                  </li>
-                  <li>
-                    {
-                      "Used generative AI with structured prompt engineering to create 150+ test cases in batches, covering functional, edge-case and negative scenarios."
-                    }
-                  </li>
-                  <li>
-                    {
-                      "Reviewed, refined and validated AI-generated test cases for accuracy and duplication before adding them to the Pytest suite, speeding up test authoring and broadening regression coverage."
-                    }
-                  </li>
-                  <li>
-                    {
-                      "Automated 50+ backend validation scenarios with Python scripts for data comparison, regression checks and result generation, reducing manual verification effort by 30% per release cycle."
-                    }
-                  </li>
-                  <li>
-                    {
-                      "Built Pandas and SQL data-quality checks to clean, reconcile and verify billing-data transformations and referential integrity, reducing escaped data defects by 25%."
-                    }
-                  </li>
-                  <li>
-                    {
-                      "Developed reusable utilities for test-data preparation, batch execution, logging and HTML reporting, improving framework stability by 20%."
-                    }
-                  </li>
-                  <li>
-                    {
-                      "Authored and executed 250+ test cases per sprint, logged 35+ defects with root-cause analysis in JIRA, and presented validation summaries and sprint metrics to stakeholders."
-                    }
-                  </li>
+                <summary>Full contributions &amp; tools</summary>
+                <strong>
+                  {dates} · {title}
+                </strong>
+                <ul>
+                  {contributions.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
                 </ul>
+                <p>{tools.join(" · ")}</p>
               </details>
-              <div className="tg2" style={{ marginTop: "20px" }}>
-                <span>{"Python"}</span>
-                <span>{"Pytest"}</span>
-                <span>{"Pandas"}</span>
-                <span>{"SQL"}</span>
-                <span>{"Selenium"}</span>
-                <span>{"JIRA"}</span>
-                <span>{"Prompt engineering"}</span>
-              </div>
             </article>
-          </div>
-          <div className="rw">
-            <span className="dot"></span>
-            <article className="card pad rv">
-              <div className="rh">
-                <div>
-                  <h2
-                    style={{
-                      fontSize: "clamp(20px,1.9vw,28px)",
-                      margin: "0 0 4px",
-                    }}
-                  >
-                    {"Data Science"}
-                  </h2>
-                  <p className="mu" style={{ margin: "0" }}>
-                    {"Innomatics Research Labs, Remote"}
-                  </p>
-                </div>
-                <span className="dt">{"Oct 2020 – Mar 2021"}</span>
-              </div>
-              <div className="mc">
-                <span>
-                  <b>{"50,000+"}</b>
-                  {" records"}
-                </span>
-                <span>
-                  <b>{"25%"}</b>
-                  {" faster preprocessing"}
-                </span>
-              </div>
-              <details>
-                <summary>Technical contributions</summary>
-                <ul className="bl">
-                  <li>
-                    {
-                      "Cleaned, transformed and validated 50,000+ records using Pandas and NumPy, and built reusable Python ETL scripts that cut preprocessing time by 25%."
-                    }
-                  </li>
-                  <li>
-                    {
-                      "Used SQL to identify anomalies and verify transformations, and produced stakeholder-ready reports with Matplotlib and Seaborn."
-                    }
-                  </li>
-                  <li>
-                    {
-                      "Deployed machine learning models through Flask and validated end-to-end data flow and output integrity."
-                    }
-                  </li>
-                </ul>
-              </details>
-              <div className="tg2" style={{ marginTop: "20px" }}>
-                <span>{"Python"}</span>
-                <span>{"Pandas"}</span>
-                <span>{"NumPy"}</span>
-                <span>{"SQL"}</span>
-                <span>{"Flask"}</span>
-                <span>{"Seaborn"}</span>
-              </div>
-            </article>
-          </div>
-          {"\n  "}
+          ))}
         </div>
-        {"\n  "}
-        <div className="card cta" style={{ marginTop: "40px" }}>
-          <div>
-            <h2>{"Want to see the projects?"}</h2>
-            <p>
-              {
-                "Office and personal projects, with measured results, are on the Work page."
-              }
-            </p>
-          </div>
-          <a className="btn p" href="/projects/">
-            {"View projects"}
-          </a>
+      </div>
+      <div className="prior">
+        <div>
+          Prior achievements at<strong>Infosys</strong>
         </div>
-        {"\n"}
+        <div>
+          <b>110+</b>automated tests
+        </div>
+        <div>
+          <b>150+</b>AI-assisted test cases
+        </div>
+        <div>
+          <b>30%</b>less manual verification
+        </div>
       </div>
     </section>
   );

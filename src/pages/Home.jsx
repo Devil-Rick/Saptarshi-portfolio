@@ -7,15 +7,6 @@ export default function Home({ onOpen, onSubmit }) {
       <Orbit />
       <div className="w">
         <Marquee />
-        <div className="row">
-          <a className="btn" href="/ai-lab/">
-            Explore the AI Lab ↗
-          </a>
-          <span className="mu">
-            Trace a request through a gateway, retrieval pipeline or agent.
-          </span>
-        </div>
-        {"\n  "}
         <section className="sec rv">
           <div className="card sbar">
             <div>
@@ -212,14 +203,21 @@ export default function Home({ onOpen, onSubmit }) {
             <div>
               <h2 className="h2">{"Selected work"}</h2>
               <p className="mu" style={{ margin: "0" }}>
-                {"Personal and professional projects shown with concept artwork."}
+                {
+                  "Personal and professional projects shown with concept artwork."
+                }
               </p>
             </div>
             <a className="btn" href="/projects/">
               {"View all"}
             </a>
           </div>
-          <ProjectGrid Heading="h3" indices={[8, 0, 2]} showArtwork onOpen={onOpen} />
+          <ProjectGrid
+            Heading="h3"
+            indices={[8, 0, 2]}
+            showArtwork
+            onOpen={onOpen}
+          />
         </section>
         {"\n  "}
         <section className="sec rv">

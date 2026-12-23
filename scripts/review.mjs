@@ -38,30 +38,6 @@ try {
           .map((el) => el.outerHTML.slice(0, 80)),
       );
       if (overflow.length) errors.push([width, key, overflow]);
-      if (key === "lab") {
-        for (const tab of await page.locator(".lab-tabs button").all()) {
-          await tab.click();
-          const collisions = await page
-            .locator(".node")
-            .evaluateAll((els) =>
-              els
-                .map((e) => e.getBoundingClientRect())
-                .some((r, i, a) =>
-                  a
-                    .slice(i + 1)
-                    .some(
-                      (b) =>
-                        r.left < b.right &&
-                        r.right > b.left &&
-                        r.top < b.bottom &&
-                        r.bottom > b.top,
-                    ),
-                ),
-            );
-          if (collisions)
-            errors.push([width, await tab.textContent(), "node collision"]);
-        }
-      }
     }
     console.log("Captured", width);
   }
