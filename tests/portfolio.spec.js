@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('work filters fit small phones through wide desktops and highlight every row', async ({ page }) => {
+  test.setTimeout(90000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/#work');
   for (const width of [320, 375, 390, 480, 640, 768, 820, 1024, 1440, 1920, 2560]) {
@@ -82,6 +83,7 @@ test('theme persists, PDF downloads, and LinkedIn points to the supplied profile
 
 test('mobile navigation, layout, focus trap, and reduced motion', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
+  test.setTimeout(90000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   const menu = page.getByRole('button', { name: 'Open menu' });

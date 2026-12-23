@@ -1,0 +1,20 @@
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+@import '@fontsource-variable/space-grotesk';
+:root {
+ --bg:#080c12;--surf:#121c29;--raised:#1a2738;--bd:#34465b;--fg:#e6edf3;--mute:#a3b2c5;--blue:#88b6e7;--gold:#38d9d2;--ong:#041619;
+ --f:'Geist Variable',sans-serif;--d:'Space Grotesk Variable',sans-serif;--m:'Geist Mono Variable',monospace;--hw:var(--d);--sig:var(--d);
+ --gr:linear-gradient(115deg,var(--blue),var(--gold));--ease:cubic-bezier(.2,.75,.2,1);--space:clamp(20px,3vw,44px)
+}
+:root[data-pal=daylight]{--bg:#f3f6f9;--surf:#fff;--raised:#e5edf4;--bd:#bbcbd9;--fg:#102234;--mute:#40566c;--blue:#325b83;--gold:#006963;--ong:#fff}
+.orbs{opacity:.32}
+.w{max-width:1480px}
+.h1,.h2,.pc h3{font-family:var(--d)}
+.h1 .g{font:inherit;letter-spacing:inherit}
+.lb{padding:0;border:0;border-radius:0;background:none;letter-spacing:.09em;text-transform:uppercase;font-size:12px}
+.card,.btn,.mbox{border-radius:12px}
+.btn{border-radius:7px;min-height:46px}
+.btn.p,[data-pal=daylight] .btn.p{background:var(--gold);color:var(--ong)}
+.sbar b{font-size:clamp(32px,3vw,48px)}
+@media(prefers-reduced-motion:reduce),(hover:none){.cur,.cdot,.cg,.sp{display:none!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
