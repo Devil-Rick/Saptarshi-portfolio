@@ -7,3 +7,4 @@ import './tokens.css';
 import './home.css';
 import './gallery.css';
 import './lab.css';
+import './profile.css';
