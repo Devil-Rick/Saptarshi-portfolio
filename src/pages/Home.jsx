@@ -6,7 +6,7 @@ export default function Home({ onOpen, onSubmit }) {
     <section className="view" id="home" data-t="Saptarshi Dhibar – AI Engineer">
       <Orbit />
       <div className="w">
-        <Marquee />
+        <Marquee /><div className="row"><a className="btn" href="#lab">Explore the AI Lab ?</a><span className="mu">Trace a request through a gateway, retrieval pipeline or agent.</span></div>
         {"\n  "}
         <section className="sec rv">
           <div className="card sbar">

@@ -26,6 +26,8 @@ export default function Header({
               </a>
             </li>
             <li>
+              <a className="nk" href="#lab">AI Lab</a>
+            </li><li>
               <a className="nk" href="#about">
                 {"About"}
               </a>

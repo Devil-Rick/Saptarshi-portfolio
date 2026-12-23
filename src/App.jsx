@@ -10,7 +10,8 @@ import Experience from './pages/Experience';
 import Contact from './pages/Contact';
 import { useVisualEffects } from './effects';
 
-const pages = { home: Home, work: Work, about: About, experience: Experience, contact: Contact };
+import Lab from './pages/Lab';
+const pages = { lab: Lab, home: Home, work: Work, about: About, experience: Experience, contact: Contact };
 const readPage = () => Object.hasOwn(pages, location.hash.slice(1)) ? location.hash.slice(1) : 'home';
 const readTheme = () => {
   try { const saved = localStorage.getItem('pal'); if (saved) return saved === 'daylight' ? 'daylight' : 'graphite'; } catch {}

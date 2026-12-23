@@ -6,3 +6,4 @@ createRoot(document.getElementById("root")).render(<React.StrictMode><App /></Re
 import './tokens.css';
 import './home.css';
 import './gallery.css';
+import './lab.css';
