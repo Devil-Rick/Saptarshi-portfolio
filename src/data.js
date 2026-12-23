@@ -140,7 +140,7 @@ export const projects = [
     "AI-designed portfolio website",
     "ai",
     "Designed with Claude · coded with Codex",
-    "This website itself: designed with Claude and built with Codex through prompt engineering, iterative refinement and human-in-the-loop review.",
+    "The original version of this website: designed with Claude and built with Codex through prompt engineering, iterative refinement and human-in-the-loop review.",
     [
       "Claude",
       "Codex",
@@ -159,21 +159,23 @@ export const projects = [
     "2026"
   ],
   [
-    "AI LinkedIn Generator",
+    "PostWave AI",
     "ai",
     "Multi-LLM routing",
     "A Python application that routes prompts across multiple LLMs, structures each request and formats the generated LinkedIn posts.",
     [
       "Python",
       "LLM APIs",
-      "NLP"
+      "NLP", "React", "FastAPI", "LangChain", "LangGraph"
     ],
     0,
     "Personal project",
     "personal",
     [
       "Routes prompts across multiple LLMs.",
-      "Structures each request and formats the generated LinkedIn posts."
+      "Structures each request and formats the generated LinkedIn posts.",
+      "I built a React editor and FastAPI backend. A LangGraph workflow generates drafts with Gemini and Groq in parallel and can return a single successful draft.",
+      "A Gemini judge compares the drafts. The author can preview refinements and decide what to keep before sharing."
     ],
     ""
   ],

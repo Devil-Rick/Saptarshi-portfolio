@@ -43,7 +43,7 @@ test('all pages, project filters, modal keyboard navigation and history work', a
   await page.keyboard.press('Enter');
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.keyboard.press('ArrowRight');
-  await expect(page.locator('#mtitle')).toHaveText('AI LinkedIn Generator');
+  await expect(page.locator('#mtitle')).toHaveText('PostWave AI');
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'View details: AI-designed portfolio website', exact: true })).toBeFocused();

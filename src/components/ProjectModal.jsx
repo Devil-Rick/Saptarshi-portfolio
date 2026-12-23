@@ -37,6 +37,8 @@ export default function ProjectModal({ selection, setSelection, onClose }) {
         <h2 id="mtitle">{p[0]}</h2><p className="mu m-0">{p[3]}</p>
         <div className="mres"><small>Result</small><b>{p[2]}</b></div>
         <h3>What I did</h3><ul className="bl">{p[8].map(item => <li key={item}>{item}</li>)}</ul>
+        {[8,0,2,1].includes(indices[position]) && <><h3>Architecture</h3><p className="pipeline">{({8:"Brief ? Gemini + Groq ? Judge ? Author review",0:"API ? Classifier ? Model tier ? Provider",2:"Documents ? Embeddings ? Retrieval ? Reranking ? Context",1:"Registration ? Discovery ? Authorized invocation"})[indices[position]]}</p></>}
+        {[7,8].includes(indices[position]) && <a className="repo" href={'https://github.com/Devil-Rick/'+(indices[position]===8?'AI-Linkedin-Generator':'Saptarshi-portfolio')}>GitHub repository ?</a>}
         <h3>Tools</h3><Tags values={p[4]} />
       </div>
       <div className="mf"><div className="flex flex-wrap gap-3">

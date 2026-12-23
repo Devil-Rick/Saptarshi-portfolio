@@ -44,7 +44,11 @@ export function useVisualEffects(page) {
     scroll();
     on(document, 'pointermove', event => {
       const card = event.target.closest?.('.card');
-      if (card) { const rect = card.getBoundingClientRect(); card.style.setProperty('--mx', `${event.clientX - rect.left}px`); card.style.setProperty('--my', `${event.clientY - rect.top}px`); }
+      if (card && fine && !reduce) { const rect = card.getBoundingClientRect();
+        if(card.classList.contains('pc')){
+          card.style.setProperty('--tilt', ((event.clientX - rect.left) / rect.width - .5)*5+'deg');
+          card.style.setProperty('--pitch', (.5-(event.clientY - rect.top) / rect.height)*4+'deg');
+        } card.style.setProperty('--mx', `${event.clientX - rect.left}px`); card.style.setProperty('--my', `${event.clientY - rect.top}px`); }
     });
     const counter = new IntersectionObserver(entries => entries.forEach(entry => {
       if (!entry.isIntersecting) return;

@@ -2,20 +2,26 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { projects, filters, matchesFilter } from '../data';
 import ProjectArtwork from './ProjectArtwork';
 
+const concepts = {
+  8: ['postwave','Manuscript drafts passing through review'],
+  0: ['gateway','A gateway routing requests to three providers'],
+  2: ['retrieval','Documents transformed into vectors for a database'],
+  1: ['agents','Two agent systems exchanging signals']
+}
 export function Tags({ values }) {
   return <div className="tg2">{values.map(value => <span key={value}>{value}</span>)}</div>;
 }
 
 export function ProjectGrid({ indices, onOpen, showArtwork = false }) {
-  return <div className="g3 grid grid-cols-1 min-[641px]:grid-cols-2 min-[1001px]:grid-cols-3 gap-[18px] items-stretch">
+  return <div className="g3 gallery">
     {indices.map(index => {
       const p = projects[index];
-      return <article key={index} className="card pc rv" tabIndex={0} role="button" aria-label={`View details: ${p[0]}`}
+      return <article data-project={index} key={index} className="card pc rv" tabIndex={0} role="button" aria-label={`View details: ${p[0]}`}
         onClick={() => onOpen(indices, index)} onKeyDown={event => {
           if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onOpen(indices, index); }
         }}>
         <div className={showArtwork ? 'v project-cover' : `v v${p[5]}`}>
-          {showArtwork && <ProjectArtwork index={index} />}
+          {showArtwork && (concepts[index] ? <img loading="lazy" className="concept" src={'/art/'+concepts[index][0]+'.webp'} alt={'Concept illustration of '+concepts[index][1]}/> : <ProjectArtwork index={index} />)}
           {p[9] && <span className="per">{p[9]}</span>}
         </div>
         <div className="pb"><span className={`org o-${p[7]}`}><i />{p[6]}</span>
@@ -30,7 +36,7 @@ export function ProjectGrid({ indices, onOpen, showArtwork = false }) {
 export function ProjectBrowser({ onOpen }) {
   const [filter, setFilter] = useState('all');
   const container = useRef(null);
-  const indices = projects.flatMap((p, i) => matchesFilter(p, filter) ? [i] : []);
+  const indices = [8,0,2,1,3,4,5,6,9,10,7].filter(i=>matchesFilter(projects[i],filter));
   useLayoutEffect(() => {
     const move = () => {
       const button = container.current?.querySelector('button.on');
