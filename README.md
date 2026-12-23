@@ -1,65 +1,53 @@
-# Saptarshi Dhibar — React portfolio
+# Saptarshi Dhibar · Portfolio V3
 
-Faithful migration of the supplied HTML portfolio to React, Tailwind CSS and Vite. The five pages, 11 projects, copy, colours, dark/light themes, responsive layouts, animations and embedded résumé are preserved. LinkedIn uses the supplied profile URL.
+React, Vite and Cloudflare Workers static assets. [Feature inventory](FEATURES.md) compares the original site with this branch. The original five views remain separate and the sixth is an interactive Lab. The Lab uses local examples and no credentials. Contact opens a draft in the visitor's default mail client.
 
-## Run locally
+## Run in Docker
 
-On this machine, a portable Node runtime was downloaded under `..\tmp\portfolio-tools`. You can start immediately with:
+From this directory in PowerShell run
 
 ```powershell
-cd C:\Users\sapta\Work\saptarshi-portfolio
-.\Start-Portfolio.cmd
+docker run --rm -it -p 127.0.0.1:4173:4173 -v "${PWD}:/app" -v /app/node_modules -w /app node:22-bookworm bash
 ```
 
-The launcher uses an installed Node runtime when available, otherwise the workspace runtime. Stop the server with Ctrl+C. Use `--port 5174` if needed. A PowerShell launcher is also included for systems that allow local PowerShell scripts; the CMD launcher works with this machine's existing PowerShell policy.
+Inside that container run
 
-Install Node.js 22.12 or newer, then run in PowerShell:
-
-```powershell
-cd C:\Users\sapta\Work\saptarshi-portfolio
-npm install
-npm run dev
-```
-
-Open the local URL printed by Vite. For a production build:
-
-```powershell
+```sh
+npm ci
 npm run build
-npm run preview
-```
-
-Deploy the contents of `dist` to any static host. Hash navigation works without server rewrite rules. This project has not been published.
-
-## Source map
-
-- `src/pages/`: Home, Work, About, Experience and Contact as JSX components.
-- `src/data.js`: original project data and filter definitions.
-- `src/components/`: header, footer, project cards, modal and marquee.
-- `src/App.jsx`: React navigation, theme state and email handoff.
-- `src/effects.js`: cursor, particles, magnetic buttons, counters and navigation indicators, with cleanup on unmount.
-- `src/styles.css`: preserved design styles plus Tailwind utilities. Tailwind Preflight is deliberately omitted to avoid changing the original browser defaults.
-- `public/Saptarshi_Dhibar_Resume.pdf`: exact PDF extracted from the supplied HTML.
-
-Tailwind utilities handle the project grid and reusable layout details. Custom CSS preserves the original nuanced animations and design. No iframe, HTML injection, runtime CDN framework, or Claude API is needed.
-
-The project uses Tailwind 3 and a Rollup WebAssembly override because Windows Application Control blocked Rollup's native module on this machine. These are normal package dependencies recorded in `package-lock.json`; no security settings were changed.
-
-## Fixes and boundaries
-
-- Résumé links now download a normal PDF in a browser; the original Claude-only download integration hid them.
-- Animation frames, observers, timeouts, particle nodes and listeners are cleaned up when pages unmount, including React Strict Mode remounts.
-- Added current-page semantics, theme pressed state, skip link, mobile Escape handling, and keyboard-accessible project filtering and dialogs.
-- Whitespace-only names/messages are rejected. The form retains the original email-app handoff; it does not send messages through a server.
-- Added scroll-progress fallback for browsers without CSS scroll timelines and wrapping for long contact details.
-- Rapid page navigation safely handles skipped view-transition animations without unhandled promise errors.
-- The original intro-video “Coming soon” placeholder remains. No video was supplied.
-- Google Fonts still requires an internet connection; local fallback fonts remain available.
-
-## Browser checks
-
-```powershell
-npx playwright install chromium
+node --test tests/*.check.mjs
+npx playwright install --with-deps chromium --only-shell
 npm test
+npm run preview -- --host 0.0.0.0
 ```
 
-Tests cover navigation/history, filters, modal keyboard navigation/focus restoration, theme persistence, PDF download, LinkedIn, whitespace validation, mobile layouts, reduced motion and cursor activation. Screenshots are written to `test-results`.
+Open http://127.0.0.1:4173/. The preview serves the compiled site. For live editing use `npm run dev -- --host 0.0.0.0 --port 4173` instead. The npm commands also work with an existing compatible Node installation. Both Windows launchers remain available for environments with a runtime.
+
+## Pages and indexing
+
+| Page | Public path | Legacy link |
+|---|---|---|
+| Home | / | /#home |
+| Projects | /projects/ | /#work |
+| AI Lab | /ai-lab/ | /#lab |
+| About | /about/ | /#about |
+| Experience | /experience/ | /#experience |
+| Contact | /contact/ | /#contact |
+
+src/routes.js defines paths and metadata. The build renders a separate index.html per path, then hydrates the selected view. Normal internal clicks use browser history and View Transitions when available. Direct visits and new tabs can load independently. Hash aliases resolve on the client. The sitemap contains the six canonical paths.
+
+scripts/prerender.mjs uses SITE_URL or the current workers.dev origin for canonical, social and schema URLs, robots.txt and sitemap.xml. Set SITE_URL to the HTTPS origin before building and testing for a new domain. Keep wrangler.jsonc configured with the dist assets directory and 404-page handling. Run `npx wrangler dev --local` to check the routes locally. Production releases require separate approval.
+
+## Artwork and review
+
+Home and the four featured project images are generated concept illustrations. Replace files in public/art, update their descriptions and regenerate the social preview. Keep actual product screenshots distinct from concept art.
+
+| Files | Purpose | Placement |
+|---|---|---|
+| orbit.webp, orbit-phone.webp | Wide neural environment and phone crop | src/components/Orbit.jsx and src/home.css. Adjust the SVG paths when changing the composition |
+| postwave.webp, gateway.webp, retrieval.webp, agents.webp | Approximately 3:2 project covers | concepts in src/components/Projects.jsx |
+| social.png | 1200 × 630 share preview | Run node scripts/generate-social-preview.mjs with the compiled preview on 4173 and then rebuild |
+
+The SD monogram in src/pages/About.jsx can be replaced with an authorized portrait. The introduction video remains the original coming-soon placeholder. The PDF is public/Saptarshi_Dhibar_Resume.pdf.
+
+Run `node scripts/review.mjs` alongside the preview in the same container to capture the six pages at six widths. The script uses reduced motion for consistent captures and checks content bounds and diagram intersections. Animated interactions are tested separately. Output is in review-v3/ and excluded from Git. The pre-existing review/ directory contains V2 reference captures.

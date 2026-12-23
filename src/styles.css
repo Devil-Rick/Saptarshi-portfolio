@@ -48,7 +48,7 @@ section.sec{padding:clamp(56px,6vw,100px) 0 0}.sh{display:flex;justify-content:s
 .card{position:relative;background:var(--surf);border:1px solid var(--bd);border-radius:20px;overflow:hidden;transition:border-color .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
 .card::after{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--blue) 16%,transparent),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
 .card:hover{border-color:color-mix(in srgb,var(--blue) 60%,var(--bd));transform:translateY(-4px)}.card:hover::after{opacity:1}
-@supports(animation-timeline:view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 40%}}
+@supports(animation-timeline:view()){.rv{animation:rv linear backwards;animation-timeline:view();animation-range:entry 0% entry 40%}}
 @keyframes rv{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
 .pad{padding:clamp(22px,2.2vw,34px)}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 @media(max-width:1000px){.g3{grid-template-columns:1fr 1fr}.g4{grid-template-columns:1fr 1fr}}@media(max-width:640px){.g3,.g4{grid-template-columns:1fr}}
@@ -183,7 +183,7 @@ nav ul a{padding:9px 18px;line-height:1.25}
  .g3>.rv:nth-child(even){animation-name:rv2}
  .tlx::before{transform-origin:top;animation:draw linear both;animation-timeline:view();animation-range:entry 0% exit 80%}
  .htl::before{transform-origin:left;animation:drawx linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
- .sh .h2,.sec>.sh h2{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 60%}}
+ .sh .h2,.sec>.sh h2{animation:rv linear backwards;animation-timeline:view();animation-range:entry 0% entry 60%}}
 @supports(animation-timeline:scroll()){.hv{animation:par linear both;animation-timeline:scroll(root);animation-range:0 700px}.hero>div:first-child{animation:par2 linear both;animation-timeline:scroll(root);animation-range:0 700px}}
 .mq{will-change:transform}.sbar b{font-variant-numeric:tabular-nums}
 .vid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(22px,3vw,46px);align-items:center;padding:clamp(22px,2.6vw,38px);margin:26px 0}

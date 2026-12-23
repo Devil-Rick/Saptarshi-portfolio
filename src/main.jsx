@@ -1,10 +1,13 @@
-import React from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App";
+import { current } from "./routes";
 import "./styles.css";
-createRoot(document.getElementById("root")).render(<React.StrictMode><App /></React.StrictMode>);
-import './tokens.css';
-import './home.css';
-import './gallery.css';
-import './lab.css';
-import './profile.css';
+import "./tokens.css";
+import "./home.css";
+import "./gallery.css";
+import "./lab.css";
+import "./profile.css";
+const root = document.getElementById("root");
+if (root.dataset.page)
+  hydrateRoot(root, <App initialPage={root.dataset.page} />);
+else createRoot(root).render(<App initialPage={current()} />);

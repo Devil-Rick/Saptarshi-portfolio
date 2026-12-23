@@ -1,3 +1,4 @@
+import { routes } from "../routes";
 export default function Header({
   theme,
   toggleTheme,
@@ -9,39 +10,23 @@ export default function Header({
     <header>
       <div className="w">
         <nav aria-label="Main">
-          <a className="lg" href="#home">
+          <a className="lg" href="/">
             <i>{"SD"}</i>
             <span>{"Saptarshi Dhibar"}</span>
           </a>
           <ul className={"nl" + (menuOpen ? " open" : "")} id="nl">
             <li className="ind" aria-hidden="true"></li>
-            <li>
-              <a className="nk" href="#home">
-                {"Home"}
-              </a>
-            </li>
-            <li>
-              <a className="nk" href="#work">
-                {"Projects"}
-              </a>
-            </li>
-            <li>
-              <a className="nk" href="#lab">AI Lab</a>
-            </li><li>
-              <a className="nk" href="#about">
-                {"About"}
-              </a>
-            </li>
-            <li>
-              <a className="nk" href="#experience">
-                {"Experience"}
-              </a>
-            </li>
-            <li>
-              <a className="nk" href="#contact">
-                {"Contact"}
-              </a>
-            </li>
+            {Object.entries(routes).map(([key, [path, label]]) => (
+              <li key={key}>
+                <a
+                  className={"nk" + (page === key ? " on" : "")}
+                  aria-current={page === key ? "page" : undefined}
+                  href={path}
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
           </ul>
           <div className="rt">
             <button
@@ -54,7 +39,7 @@ export default function Header({
             >
               {"◐"}
             </button>
-            <a className="btn p hire" href="#contact">
+            <a className="btn p hire" href="/contact/">
               {"Hire me"}
             </a>
             <button

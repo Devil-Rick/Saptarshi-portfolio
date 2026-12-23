@@ -1,31 +1,200 @@
-#lab .w{padding-top:var(--space)}
-.lab-tabs,.scenarios{display:flex;flex-wrap:wrap;gap:8px}
-.lab-tabs{margin:28px 0 0}
-.lab-tabs button,.scenarios button,.node{background:none;border:0;color:var(--mute);min-height:44px;font:500 15px var(--f);padding:0 16px}
-.lab-tabs button{border-bottom:2px solid transparent}
-.lab-tabs button[aria-pressed=true]{border-color:var(--gold);color:var(--fg)}
-.lab-panel{background:var(--surf);border:1px solid var(--bd);border-radius:0 12px 12px 12px;overflow:hidden}
-.scenarios{padding:16px 20px 0}
-.scenarios button{font-size:14px;border-radius:6px}
-.scenarios button[aria-pressed=true],.scenarios button:hover{background:var(--raised);color:var(--gold)}
-.question{margin:14px 26px;color:var(--mute)}
-.network{position:relative;height:clamp(360px,32vw,500px);background:radial-gradient(var(--bd) .7px,transparent .9px) center/20px 20px,var(--bg);border-block:1px solid var(--bd)}
-.links{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--bd)}
-.links path{vector-effect:non-scaling-stroke;stroke-width:2px}
-.axis4{display:none}
-.planned{stroke:var(--blue);stroke-dasharray:5 6}
-.visited{stroke:var(--gold)}
-.links .spark{stroke-dasharray:8 92;stroke:var(--fg);stroke-width:4px}
-.moving{animation:travel 1.45s linear infinite}
-@keyframes travel{to{stroke-dashoffset:-100}}
-.node{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);font:500 13px var(--m);padding:0;background:var(--bg);border-radius:8px}
-.node b{display:grid;place-items:center;margin:0 auto 6px;width:44px;height:44px;border-radius:50%;border:1px solid var(--bd);background:var(--surf)}
-.route{color:var(--fg)}.route b{border-color:var(--blue)}
-.done b,.node:hover b{border-color:var(--gold);color:var(--gold)}
-.node[aria-pressed=true] b{background:var(--gold);color:var(--ong);box-shadow:0 0 0 6px color-mix(in srgb,var(--gold) 18%,transparent)}
-.inspector{display:flex;justify-content:space-between;align-items:center;padding:24px;gap:16px}
-.inspector small{font:12px var(--m);color:var(--gold)}
-.inspector h2,.inspector p,.inspector .row{margin:0}
-.inspector p{color:var(--mute);max-width:60ch}
-.inspector .row{flex-shrink:0}
-@media(max-width:800px){.network{height:610px}.axis2{display:none}.axis4{display:block}.node{left:var(--m);top:var(--n);font-size:11px;width:29%;max-width:112px}.node b{height:36px;width:36px}.inspector{align-items:start;flex-direction:column;padding:16px}.inspector .btn{padding:10px 14px}.lab-tabs,.scenarios{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}.scenarios{padding:10px 6px 0}.lab-tabs button,.scenarios button{font-size:13px;padding:4px}.question{margin:14px}}
+#lab .w {
+  padding-top: var(--space);
+}
+.lab-tabs,
+.scenarios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lab-tabs {
+  margin: 28px 0 0;
+}
+.lab-tabs button,
+.scenarios button,
+.node {
+  background: none;
+  border: 0;
+  color: var(--mute);
+  min-height: 44px;
+  font: 500 15px var(--f);
+  padding: 0 16px;
+}
+.lab-tabs button {
+  border-bottom: 2px solid transparent;
+}
+.lab-tabs button[aria-pressed="true"] {
+  border-color: var(--gold);
+  color: var(--fg);
+}
+.lab-panel {
+  background: var(--surf);
+  border: 1px solid var(--bd);
+  border-radius: 0 12px 12px 12px;
+  overflow: hidden;
+}
+.scenarios {
+  padding: 16px 20px 0;
+}
+.scenarios button {
+  font-size: 14px;
+  border-radius: 6px;
+}
+.scenarios button[aria-pressed="true"],
+.scenarios button:hover {
+  background: var(--raised);
+  color: var(--gold);
+}
+.question {
+  margin: 14px 26px;
+  color: var(--mute);
+}
+.network {
+  position: relative;
+  height: clamp(360px, 32vw, 500px);
+  background:
+    radial-gradient(var(--bd) 0.7px, transparent 0.9px) center/20px 20px,
+    var(--bg);
+  border-block: 1px solid var(--bd);
+}
+.links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--bd);
+}
+.links path {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 2px;
+}
+.axis4 {
+  display: none;
+}
+.planned {
+  stroke: var(--blue);
+  stroke-dasharray: 5 6;
+}
+.visited {
+  stroke: var(--gold);
+}
+.links .spark {
+  stroke-dasharray: 8 92;
+  stroke: var(--fg);
+  stroke-width: 4px;
+}
+.moving {
+  animation: travel 1.45s linear infinite;
+}
+@keyframes travel {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+.node {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%);
+  font: 500 13px var(--m);
+  padding: 0;
+  background: var(--bg);
+  border-radius: 8px;
+}
+.node b {
+  display: grid;
+  place-items: center;
+  margin: 0 auto 6px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--bd);
+  background: var(--surf);
+}
+.route {
+  color: var(--fg);
+}
+.route b {
+  border-color: var(--blue);
+}
+.done b,
+.node:hover b {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.node[aria-pressed="true"] b {
+  background: var(--gold);
+  color: var(--ong);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--gold) 18%, transparent);
+}
+.inspector {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  gap: 16px;
+}
+.inspector small {
+  font: 12px var(--m);
+  color: var(--gold);
+}
+.inspector h2,
+.inspector p,
+.inspector .row {
+  margin: 0;
+}
+.inspector p {
+  color: var(--mute);
+  max-width: 60ch;
+}
+.inspector .row {
+  flex-shrink: 0;
+}
+@media (max-width: 800px) {
+  .network {
+    height: 610px;
+  }
+  .axis2 {
+    display: none;
+  }
+  .axis4 {
+    display: block;
+  }
+  .node {
+    left: var(--m);
+    top: var(--n);
+    font-size: 11px;
+    width: 29%;
+    max-width: 112px;
+  }
+  .node b {
+    height: 36px;
+    width: 36px;
+  }
+  .inspector {
+    align-items: start;
+    flex-direction: column;
+    padding: 16px;
+  }
+  .inspector .btn {
+    padding: 10px 14px;
+  }
+  .lab-tabs,
+  .scenarios {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .scenarios {
+    padding: 10px 6px 0;
+  }
+  .lab-tabs button,
+  .scenarios button {
+    font-size: 13px;
+    padding: 4px;
+  }
+  .question {
+    margin: 14px;
+  }
+}

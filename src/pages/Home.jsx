@@ -6,7 +6,15 @@ export default function Home({ onOpen, onSubmit }) {
     <section className="view" id="home" data-t="Saptarshi Dhibar – AI Engineer">
       <Orbit />
       <div className="w">
-        <Marquee /><div className="row"><a className="btn" href="#lab">Explore the AI Lab ?</a><span className="mu">Trace a request through a gateway, retrieval pipeline or agent.</span></div>
+        <Marquee />
+        <div className="row">
+          <a className="btn" href="/ai-lab/">
+            Explore the AI Lab ↗
+          </a>
+          <span className="mu">
+            Trace a request through a gateway, retrieval pipeline or agent.
+          </span>
+        </div>
         {"\n  "}
         <section className="sec rv">
           <div className="card sbar">
@@ -48,15 +56,15 @@ export default function Home({ onOpen, onSubmit }) {
                 }
               </p>
               <div className="row">
-                <a className="btn" href="#about">
+                <a className="btn" href="/about/">
                   About me
                 </a>
-                <a className="btn p" href="#experience">
+                <a className="btn p" href="/experience/">
                   {"Full experience"}
                 </a>
                 <a
                   className="btn dlb"
-                  href="./Saptarshi_Dhibar_Resume.pdf"
+                  href="/Saptarshi_Dhibar_Resume.pdf"
                   download="Saptarshi_Dhibar_Resume.pdf"
                 >
                   {"↓ Download resume"}
@@ -204,14 +212,14 @@ export default function Home({ onOpen, onSubmit }) {
             <div>
               <h2 className="h2">{"Selected work"}</h2>
               <p className="mu" style={{ margin: "0" }}>
-                {"A mix of office and personal projects."}
+                {"Personal and professional projects shown with concept artwork."}
               </p>
             </div>
-            <a className="btn" href="#work">
+            <a className="btn" href="/projects/">
               {"View all"}
             </a>
           </div>
-          <ProjectGrid indices={[8, 0, 2]} showArtwork onOpen={onOpen} />
+          <ProjectGrid Heading="h3" indices={[8, 0, 2]} showArtwork onOpen={onOpen} />
         </section>
         {"\n  "}
         <section className="sec rv">
@@ -219,7 +227,7 @@ export default function Home({ onOpen, onSubmit }) {
             <h2 className="h2" style={{ margin: "0" }}>
               {"Experience"}
             </h2>
-            <a className="btn" href="#experience">
+            <a className="btn" href="/experience/">
               {"View full experience"}
             </a>
           </div>
@@ -253,7 +261,7 @@ export default function Home({ onOpen, onSubmit }) {
                 }
               </p>
             </div>
-            <a className="btn p" href="#contact">
+            <a className="btn p" href="/contact/">
               {"Start a conversation"}
             </a>
           </div>

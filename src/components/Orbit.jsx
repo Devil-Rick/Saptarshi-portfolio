@@ -85,7 +85,7 @@ export default function Orbit() {
             multi-model gateways to retrieval pipelines and intelligent agents.
           </p>
           <div className="row">
-            <a className="btn p" href="#work">
+            <a className="btn p" href="/projects/">
               Explore projects ↗
             </a>
             <a href="/Saptarshi_Dhibar_Resume.pdf" download className="btn dlb">
