@@ -52,6 +52,7 @@ export function useVisualEffects(page) {
     on(nav, "focusout", () => moveNav());
     const resize = new ResizeObserver(measure);
     resize.observe(header);
+    resize.observe(nav);
     document.fonts?.ready.then(() => {
       if (!disposed) measure();
     });
@@ -188,7 +189,7 @@ export function useVisualEffects(page) {
         const button = !inHeader && event.target.closest?.(".btn");
         if (button) {
           const r = button.getBoundingClientRect();
-          button.style.transform = `translate(${(mx - r.left - r.width / 2) * 0.2}px,${(my - r.top - r.height / 2) * 0.3}px)`;
+          button.style.transform = `translate(${Math.max(-5, Math.min(5, (mx - r.left - r.width / 2) * 0.2))}px,${Math.max(-5, Math.min(5, (my - r.top - r.height / 2) * 0.3))}px)`;
         }
       });
       on(window, "pointerout", (event) => {

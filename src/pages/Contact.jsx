@@ -1,7 +1,7 @@
 import { channels, Icon } from "../components/ProfileParts";
 export default function Contact({ onSubmit }) {
   return (
-    <section className="view" id="contact">
+    <section className="view w" id="contact">
       <div className="reach">
         <div className="kicker">Contact</div>
         <h1>

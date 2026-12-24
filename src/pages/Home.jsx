@@ -1,7 +1,7 @@
 import Orbit from "../components/Orbit";
 import Marquee from "../components/Marquee";
-import { ProjectGrid, ProjectBrowser } from "../components/Projects";
-export default function Home({ onOpen, onSubmit }) {
+import { ProjectGrid } from "../components/Projects";
+export default function Home({ onOpen }) {
   return (
     <section className="view" id="home" data-t="Saptarshi Dhibar – AI Engineer">
       <Orbit />
@@ -39,69 +39,31 @@ export default function Home({ onOpen, onSubmit }) {
           </div>
           {"\n    "}
           <div className="ab2">
-            <div className="card pad">
-              <p className="hw">{"Engineering profile"}</p>
-              <p className="lead" style={{ marginTop: "8px" }}>
-                {
-                  "AI-focused software developer with about four years of experience across AI engineering, platform engineering, quality assurance and automation. Currently building enterprise AI infrastructure: multi-provider LLM integration, intelligent model routing, MCP and A2A integrations, RAG prototyping and secure FastAPI services. Backed by a strong foundation in test automation, AI-assisted test generation and data validation."
-                }
-              </p>
-              <div className="row">
-                <a className="btn" href="/about/">
-                  About me
-                </a>
-                <a className="btn p" href="/experience/">
-                  {"Full experience"}
-                </a>
-                <a
-                  className="btn dlb"
-                  href="/Saptarshi_Dhibar_Resume.pdf"
-                  download="Saptarshi_Dhibar_Resume.pdf"
-                >
-                  {"↓ Download resume"}
-                </a>
-              </div>
-            </div>
-            {"\n    "}
             <div>
               <div className="card pad">
-                <ul className="fc">
-                  <li>
-                    <span>{"Role"}</span>
-                    <b>{"AI Engineer"}</b>
-                  </li>
-                  <li>
-                    <span>{"Experience"}</span>
-                    <b>{"About 4 years"}</b>
-                  </li>
-                  <li>
-                    <span>{"Location"}</span>
-                    <b>{"Pune, India"}</b>
-                  </li>
-                  <li>
-                    <span>{"Top skills"}</span>
-                    <b>{"Python, FastAPI, LiteLLM, RAG, Pytest"}</b>
-                  </li>
-                  <li>
-                    <span>{"Education"}</span>
-                    <b>{"B.Tech, CSE (2022) · GPA 8.34"}</b>
-                  </li>
-                  <li>
-                    <span>{"Email"}</span>
-                    <b>
-                      <a href="mailto:saptarshidhibar422@gmail.com">
-                        {"saptarshidhibar422@gmail.com"}
-                      </a>
-                    </b>
-                  </li>
-                  <li>
-                    <span>{"Phone"}</span>
-                    <b>
-                      <a href="tel:+918016323773">{"+91 80163 23773"}</a>
-                    </b>
-                  </li>
-                </ul>
+                <p className="hw">{"Engineering profile"}</p>
+                <p className="lead" style={{ marginTop: "8px" }}>
+                  {
+                    "AI-focused software developer with about four years of experience across AI engineering, platform engineering, quality assurance and automation. Currently building enterprise AI infrastructure: multi-provider LLM integration, intelligent model routing, MCP and A2A integrations, RAG prototyping and secure FastAPI services. Backed by a strong foundation in test automation, AI-assisted test generation and data validation."
+                  }
+                </p>
+                <div className="row">
+                  <a className="btn" href="/about/">
+                    About me
+                  </a>
+                  <a className="btn p" href="/experience/">
+                    {"Full experience"}
+                  </a>
+                  <a
+                    className="btn dlb"
+                    href="/Saptarshi_Dhibar_Resume.pdf"
+                    download="Saptarshi_Dhibar_Resume.pdf"
+                  >
+                    {"↓ Download resume"}
+                  </a>
+                </div>
               </div>
+              {"\n    "}
               <div className="card code" aria-hidden="true">
                 <div className="t">
                   <i></i>
@@ -153,6 +115,44 @@ export default function Home({ onOpen, onSubmit }) {
                   <div style={{ "--i": "7" }}>{"};"}</div>
                 </pre>
               </div>
+            </div>
+            <div className="card pad">
+              <ul className="fc">
+                <li>
+                  <span>{"Role"}</span>
+                  <b>{"AI Engineer"}</b>
+                </li>
+                <li>
+                  <span>{"Experience"}</span>
+                  <b>{"About 4 years"}</b>
+                </li>
+                <li>
+                  <span>{"Location"}</span>
+                  <b>{"Pune, India"}</b>
+                </li>
+                <li>
+                  <span>{"Top skills"}</span>
+                  <b>{"Python, FastAPI, LiteLLM, RAG, Pytest"}</b>
+                </li>
+                <li>
+                  <span>{"Education"}</span>
+                  <b>{"B.Tech, CSE (2022) · GPA 8.34"}</b>
+                </li>
+                <li>
+                  <span>{"Email"}</span>
+                  <b>
+                    <a href="mailto:saptarshidhibar422@gmail.com">
+                      {"saptarshidhibar422@gmail.com"}
+                    </a>
+                  </b>
+                </li>
+                <li>
+                  <span>{"Phone"}</span>
+                  <b>
+                    <a href="tel:+918016323773">{"+91 80163 23773"}</a>
+                  </b>
+                </li>
+              </ul>
             </div>
           </div>
         </section>

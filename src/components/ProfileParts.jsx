@@ -1,5 +1,3 @@
-import { routes } from "../routes";
-
 export const resume = "/Saptarshi_Dhibar_Resume.pdf";
 export const channels = [
   ["Email", "mailto:saptarshidhibar422@gmail.com", "mail"],
@@ -71,58 +69,5 @@ export function Icon({ name }) {
     >
       {paths[name]}
     </svg>
-  );
-}
-export function ProfileFooter({ page }) {
-  if (page === "contact")
-    return (
-      <footer className="profile-end">
-        <b>Saptarshi Dhibar</b>
-        <span>Python & AI Engineer</span>
-        <span>
-          <Icon name="pin" /> Pune, India
-        </span>
-        <span>© 2026 Saptarshi Dhibar. All rights reserved.</span>
-      </footer>
-    );
-  return (
-    <footer className="profile-end">
-      <a href="/" className="signature">
-        S<span>D</span>
-      </a>
-      <div>
-        <b>Saptarshi Dhibar</b>
-        <span>
-          {page === "about"
-            ? "AI Engineer & Python Developer"
-            : "Python & AI Engineer"}
-        </span>
-      </div>
-      <div className="end-links">
-        {Object.entries(routes).map(([id, [href, name]]) => (
-          <a
-            key={id}
-            href={href}
-            aria-current={id === page ? "page" : undefined}
-          >
-            {name}
-          </a>
-        ))}
-      </div>
-      {page === "about" ? (
-        <em>Building reliable AI systems with Python.</em>
-      ) : (
-        <div className="socials">
-          {channels
-            .slice(0, 3)
-            .reverse()
-            .map(([name, url, icon]) => (
-              <a href={url} aria-label={name} key={name}>
-                <Icon name={icon} />
-              </a>
-            ))}
-        </div>
-      )}
-    </footer>
   );
 }

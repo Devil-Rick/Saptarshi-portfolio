@@ -145,3 +145,56 @@ test("tablet menu opens within the viewport on the profile pages", async ({
     await expect(page).toHaveURL(path);
   }
 });
+
+test("expanding the timeline preserves artwork and switching roles restores the summary layout", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const width of [360, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/experience/");
+    await page.evaluate(() => document.fonts.ready);
+    const layout = () =>
+      page.evaluate(() => ({
+        art: getComputedStyle(document.querySelector(".folio"), "::before")
+          .height,
+        achievements: document.querySelector(".prior").offsetTop,
+      }));
+    const initial = await layout();
+    for (const role of await page.locator(".roles button").all()) {
+      await role.click();
+      expect(await layout()).toEqual(initial);
+      await page.locator("article:visible summary").click();
+      const expanded = await layout();
+      expect(expanded.art).toBe(initial.art);
+      expect(expanded.achievements).toBeGreaterThan(initial.achievements);
+    }
+  }
+});
+test("all pages keep the same header and footer at breakpoint edges", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const width of [320, 701, 901, 1041]) {
+    await page.setViewportSize({ width, height: 800 });
+    let expected;
+    for (const [path] of Object.values(routes)) {
+      await page.goto(path);
+      const positions = await page.evaluate(async () => {
+        await document.fonts.ready;
+        return [
+          ...document.querySelectorAll("header,.lg,#nl,.tgl,.cv,.mb,footer"),
+        ]
+          .filter((el) => el.getClientRects().length)
+          .map((el) => {
+            const { left, right } = el.getBoundingClientRect();
+            return [Math.round(left), Math.round(right)];
+          });
+      });
+      expected ??= positions;
+      expect(positions).toEqual(expected);
+      for (let i = 2; i < positions.length - 1; i++)
+        expect(positions[i][0]).toBeGreaterThanOrEqual(positions[i - 1][1]);
+    }
+  }
+});

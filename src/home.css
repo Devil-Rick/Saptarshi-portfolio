@@ -1,57 +1,7 @@
-header,
-[data-pal="daylight"] header {
-  width: min(91%, 1350px);
-  margin: 16px auto 0;
-  top: 12px;
-  background: color-mix(in srgb, var(--bg) 86%, transparent);
-  border: 1px solid var(--bd);
-  border-radius: 16px;
-  box-shadow: 0 10px 36px #0002;
-}
-header .w {
-  padding: 0 22px;
-}
-header nav {
-  min-height: 64px;
-}
-header nav .lg i {
-  background: transparent;
-  font: 700 28px var(--d);
-  letter-spacing: -0.09em;
-  color: var(--fg);
-}
-header nav .lg i:after {
-  content: ".";
-  color: var(--gold);
-  position: absolute;
-  margin-left: 45px;
-}
-header nav .lg span {
-  display: none;
-}
-header nav .nl a.nk {
-  padding-inline: 13px;
-}
-header .btn.hire {
-  background: var(--surf);
-  color: var(--fg);
-  min-height: 40px;
-  padding: 9px 16px;
-}
-header .mb,
-header .tgl {
-  width: 44px;
-  height: 44px;
-}
-header nav .nl.open {
-  max-height: calc(100dvh - 100px);
-  overflow: auto;
-  border-radius: 12px;
-}
 .orbit {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
+  overflow: clip;
 }
 .scene {
   position: absolute;
@@ -104,14 +54,14 @@ header nav .nl.open {
 }
 .identity {
   position: relative;
-  padding: clamp(44px, 4vw, 80px) 0 clamp(52px, 5vw, 90px);
+  padding: var(--section) 0;
   width: 53%;
   animation: fi 0.75s var(--ease);
 }
 .identity h1 {
   margin: 0;
-  font: 600 clamp(76px, 7.55vw, 126px)/0.91 var(--d);
-  letter-spacing: -0.078em;
+  font: 600 clamp(3.9rem, 4vw + 2rem, 6.75rem)/0.91 var(--d);
+  letter-spacing: -0.063em;
 }
 .identity h1 span,
 .identity h2 span {
@@ -123,7 +73,7 @@ header nav .nl.open {
   margin: 24px 0 0;
 }
 .identity .lead {
-  margin: 14px 0 24px;
+  margin: 14px 0 0;
   max-width: 48ch;
   line-height: 1.55;
 }
@@ -146,8 +96,7 @@ header nav .nl.open {
   color: var(--gold);
 }
 #home .sec {
-  padding-top: 0;
-  margin-top: clamp(36px, 4vw, 70px);
+  margin-top: var(--section);
 }
 #home .sbar {
   background: transparent;
@@ -155,13 +104,15 @@ header nav .nl.open {
   border-radius: 0;
 }
 #home .sbar > div {
-  padding: 20px;
+  padding: var(--gap);
 }
 #home .ab2 {
-  grid-template-columns: 1.35fr 1fr;
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
 }
 #home .code {
-  margin-top: 24px;
+  margin-top: var(--gap);
 }
 @media (min-width: 1800px) {
   .scene img,
@@ -179,16 +130,10 @@ header nav .nl.open {
     font-size: 15px;
   }
   #home .ab2 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 700px) {
-  header .w {
-    padding: 0 13px;
-  }
-  header nav {
-    min-height: 56px;
-  }
   .identity {
     width: 100%;
     padding: 38px 0 0;
@@ -208,14 +153,16 @@ header nav .nl.open {
     margin: 12px 0 19px;
   }
   .identity .btn {
-    padding: 10px 15px;
+    padding: 10px clamp(8px, 3vw, 15px);
   }
   .orbit {
-    padding-bottom: 76vw;
+    padding-bottom: min(76vw, 390px);
   }
   .scene {
     top: auto;
-    height: 72vw;
+    height: min(76vw, 390px);
+    max-width: 510px;
+    margin: auto;
     mask-image: linear-gradient(transparent, #000 10%, #000 80%, transparent);
   }
   .scene img {
@@ -233,7 +180,7 @@ header nav .nl.open {
     font-size: 13px;
   }
   #home .sbar > div {
-    padding: 14px;
+    padding: 14px 10px;
   }
 }
 @media (min-width: 701px) and (max-width: 1050px) {
@@ -242,5 +189,51 @@ header nav .nl.open {
       linear-gradient(90deg, transparent 10%, #000 65%),
       linear-gradient(transparent, #000 12%, #000 84%, transparent);
     mask-composite: intersect;
+  }
+}
+
+#home .sbar {
+  border-top: 0;
+}
+#home .mq + .sec {
+  margin-top: 0;
+}
+#home .sbar b {
+  margin-bottom: 6px;
+}
+#home .ab2 > .card {
+  align-content: center;
+}
+#home .fc li {
+  padding-block: clamp(14px, 2vw, 28px);
+}
+#home .identity .row {
+  margin-top: var(--gap);
+}
+@media (max-width: 1050px) {
+  #home .fc li {
+    padding-block: 12px;
+  }
+}
+@media (min-width: 641px) and (max-width: 1000px) {
+  #home .g3:not(.gallery) .card:last-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 480px) {
+  #home .fc li {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+  #home .fc b {
+    text-align: left;
+  }
+  #home .row {
+    gap: 8px;
+  }
+  #home .sbar span {
+    display: block;
+    font-size: 13px;
+    line-height: 1.45;
   }
 }

@@ -16,7 +16,7 @@ const layers = [
   [
     "LLMs",
     "LiteLLM · Azure OpenAI · Model routing",
-    "I designed classifiers that route requests across model tiers.",
+    "I integrated Chat Completions and Responses APIs and designed regex, LLM and hybrid classifiers to route requests across Fast, Smart and Power tiers.",
     0,
   ],
   [
@@ -33,13 +33,13 @@ const layers = [
   ],
   [
     "Docker",
-    "Kubernetes · Azure Container Registry · CI/CD",
+    "Kubernetes · Azure Container Registry · Git · CI/CD",
     "I monitored Docker worker CPU and memory while measuring routing throughput and latency.",
     3,
   ],
   [
     "Evaluation",
-    "Pytest · Selenium · Regression testing",
+    "Pytest · Selenium · Playwright (basic) · Regression testing",
     "I built a Pytest framework with reusable fixtures and regression baselines for backend data.",
     4,
   ],
@@ -56,17 +56,9 @@ export default function Ecosystem({ onOpen }) {
     >
       <h2>Technology Map</h2>
       <div className="modules" role="group" aria-label="Explore technologies">
-        <svg
-          viewBox="0 0 100 100"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <path d="M10 28H90Q94 28 94 44V72H10" />
-        </svg>
         {layers.map(([name], i) => (
           <button
             key={name}
-            style={{ "--pos": [10, 39, 70, 94, 67, 39, 10][i] + "%" }}
             aria-pressed={active === i}
             aria-controls="layer-explanation"
             onClick={() => set(active === i ? null : i)}

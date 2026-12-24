@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
-import { ProfileFooter } from "./components/ProfileParts";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import ProjectModal from "./components/ProjectModal";
@@ -127,7 +126,7 @@ export default function App({ initialPage = "home" }) {
   const Page = pages[page];
   const profile = ["about", "contact", "experience"].includes(page);
   return (
-    <div className={profile ? "folio " + page : undefined}>
+    <div className={"shell " + (profile ? "folio " : "") + page}>
       <a
         className="skip-link"
         href="#main-content"
@@ -169,7 +168,7 @@ export default function App({ initialPage = "home" }) {
           onClose={() => setSelection(null)}
         />
       )}
-      {profile ? <ProfileFooter page={page} /> : <Footer />}
+      <Footer page={page} />
     </div>
   );
 }

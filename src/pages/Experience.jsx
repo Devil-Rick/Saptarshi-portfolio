@@ -60,7 +60,7 @@ const overview = [
 export default function Experience() {
   const [active, set] = useState(0);
   return (
-    <section className="view" id="experience">
+    <section className="view w" id="experience">
       <div className="career-heading">
         <h1>Engineering experience</h1>
         <p>
@@ -85,7 +85,7 @@ export default function Experience() {
         </div>
         <div id="contributions" aria-live="polite">
           {roles.map(({ title, org, dates, contributions, tools }, i) => (
-            <article key={org} hidden={active !== i}>
+            <article key={org} inert={active !== i} aria-hidden={active !== i}>
               <h2>{title.split(",")[0]}</h2>
               <p className="org-name">{org}</p>
               <p>{overview[i][1]}</p>
@@ -96,7 +96,7 @@ export default function Experience() {
                   </li>
                 ))}
               </ul>
-              <details>
+              <details key={active}>
                 <summary>Full contributions &amp; tools</summary>
                 <strong>
                   {dates} · {title}

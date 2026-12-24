@@ -1,8 +1,8 @@
-import { ProjectGrid, ProjectBrowser } from "../components/Projects";
-export default function Work({ onOpen, onSubmit }) {
+import { ProjectBrowser } from "../components/Projects";
+export default function Work({ onOpen }) {
   return (
     <section className="view" id="work" data-t="Work – Saptarshi Dhibar">
-      <div className="w" style={{ paddingTop: "clamp(40px,5vw,80px)" }}>
+      <div className="w">
         {"\n  "}
         <div className="sh">
           <div>
@@ -24,7 +24,7 @@ export default function Work({ onOpen, onSubmit }) {
         {"\n  "}
         <ProjectBrowser onOpen={onOpen} />
         {"\n  "}
-        <div style={{ marginTop: "clamp(40px,5vw,72px)" }}>
+        <div className="build-notes">
           <div className="card pad bld rv">
             <p className="lb">{"how this site was built"}</p>
             <h2 className="h2" style={{ margin: "0" }}>
