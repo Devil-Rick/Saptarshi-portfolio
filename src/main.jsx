@@ -6,6 +6,9 @@ import "./tokens.css";
 import "./home.css";
 import "./gallery.css";
 import "./profile.css";
+import "./environment.css";
+import "./editorial.css";
+import "./entrance.css";
 const root = document.getElementById("root");
 if (root.dataset.page)
   hydrateRoot(root, <App initialPage={root.dataset.page} />);

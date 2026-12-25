@@ -1,0 +1,486 @@
+/* Pre-hydration paint expires even if the JS bundle never starts. */
+html[data-entrance="pending"] body:after,
+.entrance,
+.entrance-scene {
+  position: fixed;
+  inset: 0;
+}
+html[data-entrance="pending"] body:after {
+  content: "";
+  z-index: 140;
+  pointer-events: none;
+  background: #060e12;
+}
+html.entrance-open {
+  overflow: hidden;
+}
+.entrance {
+  z-index: 140;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-bottom: 8svh;
+  gap: clamp(16px, 3.6svh, 40px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  color: white;
+  --horizon: 76%;
+  --slant: min(13svh, 11vw);
+  --shine: #78fbff;
+}
+.entrance-scene {
+  z-index: -1;
+  width: 100vw;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* The doors overlap by a pixel when closed. Their diagonal edges travel together. */
+.portal-panel {
+  position: absolute;
+  /* Overscan keeps diagonal travel from exposing horizontal strips. */
+  inset: -10% 0;
+  background:
+    radial-gradient(ellipse at 50% 35%, #112329, transparent 47%),
+    linear-gradient(#040a0d, #071419 65%, #030c10);
+}
+.portal-left {
+  --direction: -1;
+  clip-path: polygon(
+    0 0,
+    calc(50% + var(--slant) + 1px) 0,
+    calc(50% - var(--slant) + 1px) 100%,
+    0 100%
+  );
+}
+.portal-right {
+  --direction: 1;
+  clip-path: polygon(
+    calc(50% + var(--slant)) 0,
+    100% 0,
+    100% 100%,
+    calc(50% - var(--slant)) 100%
+  );
+}
+.portal-panel:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 44%,
+    #0ef5ff2e 50%,
+    transparent 56%
+  );
+  clip-path: polygon(
+    calc(50% + var(--slant) - 2px) 0,
+    calc(50% + var(--slant) + 2px) 0,
+    calc(50% - var(--slant) + 2px) 100%,
+    calc(50% - var(--slant) - 2px) 100%
+  );
+  background-color: #70fbff;
+}
+.portal-wall {
+  position: absolute;
+  top: 0;
+  bottom: calc(100% - var(--horizon));
+  left: -14%;
+  width: 40%;
+  transform: skewX(-13deg);
+  background:
+    linear-gradient(
+      90deg,
+      #01070be6,
+      #02090d77 55%,
+      transparent 66%,
+      #030b0e33 74%,
+      #01080ce6
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 calc(25% - 2px),
+      #0006 calc(25% - 2px) calc(25% - 1px),
+      #b5fffe15 calc(25% - 1px) 25%
+    ),
+    radial-gradient(ellipse at 68% 97%, #48dce0a8, transparent 40%),
+    url("./concrete.svg"), #17353e;
+  box-shadow: 26px 0 70px #0006;
+}
+.portal-right .portal-wall {
+  left: auto;
+  right: -14%;
+  transform: skewX(-13deg) scaleX(-1);
+}
+.portal-wall:before {
+  content: "";
+  position: absolute;
+  inset: 0 34% 0 auto;
+  width: 2px;
+  background: linear-gradient(
+    transparent,
+    var(--shine) 25%,
+    #45dce0 60%,
+    white
+  );
+  box-shadow:
+    0 0 10px cyan,
+    5px 0 35px 7px #26ebfd88;
+}
+.portal-wall:after {
+  content: "";
+  position: absolute;
+  inset: 0 34% 0 0;
+  border-right: 7px solid #0004;
+  background:
+    radial-gradient(
+        ellipse at center,
+        #000b 0 1px,
+        #bceaf31a 1.5px,
+        transparent 2px
+      )
+      0 0/7vw 11svh,
+    linear-gradient(90deg, #02070c44, #02080c88);
+}
+.portal-floor {
+  position: absolute;
+  inset: var(--horizon) 0 0;
+  background:
+    linear-gradient(transparent, #010609e6),
+    radial-gradient(ellipse at 50% 0, #16343e, #071416 60%), #071015;
+  box-shadow: 0 -10px 36px #0ae3ff0c;
+}
+.portal-floor:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.44;
+  background:
+    radial-gradient(ellipse 8% 100% at 15% 0, #45edff99, transparent),
+    radial-gradient(ellipse 7% 120% at 86% 0, #39f9ff99, transparent),
+    url("./concrete.svg") center/125% 16%;
+  mask-image: linear-gradient(black, transparent);
+}
+.portal-floor:after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    #14b6bd66,
+    #a5ffff 14%,
+    #36c8d5 20%,
+    transparent 29%,
+    transparent 70%,
+    #41dfe4 81%,
+    #adffff 86%,
+    #10cecf66
+  );
+  filter: drop-shadow(0 0 4px cyan) drop-shadow(0 0 13px #0ff);
+}
+.portal-sweep {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    103deg,
+    transparent 43%,
+    #4bf5ff21 49%,
+    #cfffff42 50%,
+    transparent 54%
+  );
+  opacity: 0;
+}
+.entrance-mark {
+  width: clamp(90px, min(12vw, 18svh), 196px);
+  display: block;
+  overflow: visible;
+  flex: none;
+}
+.entrance-mark mask path {
+  stroke-dasharray: 1 1;
+  animation: pen-in linear backwards;
+}
+@keyframes pen-in {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.welcome {
+  width: clamp(255px, min(27vw, 47svh), 465px);
+  height: auto;
+  flex: none;
+  overflow: visible;
+}
+.welcome text {
+  font-size: 100px;
+}
+.welcome mask path {
+  stroke-dasharray: 1 1;
+  animation: pen-in linear backwards;
+}
+.welcome text:last-child {
+  animation: illuminate 0.18s 1.79s backwards;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(0.22em);
+  }
+}
+.entrance-action {
+  position: relative;
+  display: grid;
+  place-items: center;
+  animation: arrive 0.45s 1.48s backwards;
+}
+.entrance .btn {
+  position: relative;
+  color: white;
+  font: 450 clamp(16px, 1.4vw, 23px)/1.4 var(--f);
+  width: clamp(220px, 19vw, 340px);
+  padding: 0.62em 1em;
+  min-height: 46px;
+  justify-content: center;
+  border: 1px solid #00edf4;
+  border-radius: 10px;
+  background: #061319ad;
+  box-shadow:
+    0 0 24px #00e2ee1a,
+    inset 0 0 16px #00ffff08;
+}
+.entrance .btn:hover,
+.entrance .btn:focus-visible {
+  background: #0c272f;
+  box-shadow: 0 0 32px #00eaff30;
+}
+.entrance .btn:focus-visible {
+  outline: 1px solid #86ffff;
+  outline-offset: -1px;
+  border-radius: 10px;
+}
+.entrance-action:before,
+.entrance-action:after {
+  content: "";
+  position: absolute;
+  width: 100vw;
+  height: 2px;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #0cd6e0 29%,
+    white 39%,
+    #03dbfa66 44%,
+    transparent 48% 52%,
+    #03dbfa66 56%,
+    white 61%,
+    #0cd6e0 71%,
+    transparent
+  );
+  box-shadow: 0 0 13px #13e9fdb3;
+  filter: drop-shadow(0 0 5px #19ffff);
+}
+.entrance-action:after {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 33%,
+    #00fbff 47%,
+    white 50%,
+    #00fbff 53%,
+    transparent 67%
+  );
+  top: 100%;
+}
+.shell:has(.entrance) .lg img {
+  visibility: hidden;
+}
+
+/* 0–.55s press and beam, .42–1.62s doors, .52–1.77s logo flight. */
+.departing .welcome mask path,
+.departing .welcome text:last-child,
+.departing .entrance-mark mask path {
+  animation: none;
+}
+.departing .welcome {
+  animation: welcome-out 0.32s ease-in forwards;
+}
+@keyframes welcome-out {
+  to {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+.departing .entrance-action {
+  animation: press-open 1.26s ease-in-out forwards;
+}
+@keyframes press-open {
+  0% {
+    transform: none;
+  }
+  9% {
+    transform: scale(0.94);
+  }
+  43%,
+  75% {
+    opacity: 1;
+    transform: translateY(var(--lift));
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(var(--lift));
+  }
+}
+.departing .btn:focus-visible,
+.departing .btn {
+  outline: none;
+  background: linear-gradient(90deg, transparent, #041217 13% 87%, transparent);
+  border-color: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  pointer-events: none;
+}
+.departing .btn span {
+  animation: arrive 0.23s 0.09s backwards;
+}
+.departing .entrance-action:before,
+.departing .entrance-action:after {
+  animation: beam 0.6s 0.08s var(--ease) both;
+}
+@keyframes beam {
+  from {
+    opacity: 0;
+    transform: scaleX(0.04);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+.departing .portal-panel {
+  animation: unlock 1.2s 0.42s cubic-bezier(0.65, 0, 0.24, 1) both;
+}
+@keyframes unlock {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translate3d(
+      calc(65% * var(--direction)),
+      calc(7% * var(--direction)),
+      0
+    );
+  }
+}
+.departing .portal-panel:after {
+  animation: glint 0.95s 0.3s both;
+}
+@keyframes glint {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  30%,
+  60% {
+    opacity: 0.85;
+  }
+}
+.departing .portal-sweep {
+  animation: sweep 0.93s 0.61s ease-in-out both;
+}
+@keyframes sweep {
+  from {
+    opacity: 0;
+    transform: translateX(-62%);
+  }
+  40% {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(62%);
+  }
+}
+.departing ~ main #home > .w {
+  animation: illuminate 0.5s 0.8s backwards;
+}
+.departing ~ header,
+.departing ~ main .identity > * {
+  animation: arrive 0.46s 0.73s var(--ease) backwards;
+}
+.departing ~ main .identity h1 {
+  animation: arrive 0.59s 0.94s var(--ease) backwards;
+}
+.departing ~ main .identity h2 {
+  animation-delay: 1s;
+}
+.departing ~ main .identity .lead {
+  animation-delay: 1.09s;
+}
+.departing ~ main .identity .row {
+  animation-delay: 1.16s;
+}
+.departing ~ .environment .chamber {
+  animation: illuminate 0.55s 0.86s backwards;
+}
+@keyframes illuminate {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+[data-pal="daylight"] .departing .entrance-mark {
+  animation: ink-change 1.77s forwards;
+}
+@keyframes ink-change {
+  0%,
+  61% {
+    filter: none;
+  }
+  100% {
+    filter: brightness(0.18);
+  }
+}
+@media (max-width: 760px) {
+  .welcome {
+    width: min(68vw, 310px);
+  }
+  .entrance-mark {
+    width: min(28vw, 18svh);
+  }
+  .portal-wall {
+    left: -20%;
+    transform: skewX(-7deg);
+  }
+  .portal-right .portal-wall {
+    right: -20%;
+    transform: skewX(-7deg) scaleX(-1);
+  }
+}
+@media (max-height: 490px) {
+  .entrance {
+    gap: 10px;
+  }
+  .entrance-mark {
+    width: 16svh;
+  }
+  .welcome {
+    width: min(56vw, 45svh);
+  }
+  .entrance .btn {
+    padding-block: 6px;
+    min-height: 44px;
+  }
+}

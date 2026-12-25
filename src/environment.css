@@ -1,0 +1,254 @@
+.environment {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: clip;
+  background: var(--bg);
+}
+.environment :is(img, svg) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.backdrop {
+  position: absolute;
+  inset: 0;
+}
+.environment:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--shade, transparent);
+}
+.work .environment,
+.about .environment,
+.experience .environment {
+  --shade: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--bg) 80%, transparent),
+    color-mix(in srgb, var(--bg) 50%, transparent) 68%,
+    color-mix(in srgb, var(--bg) 14%, transparent)
+  );
+}
+/* The image and overlay share a single cover plane. The globe is at 77.15% / 34.43%. */
+.chamber {
+  position: absolute;
+  aspect-ratio: 1672/941;
+  width: max(100%, 177.69svh);
+  left: 86%;
+  top: 50%;
+  transform: translate(-86%, -50%);
+}
+.chamber svg {
+  stroke: #acfffa;
+  stroke-width: 1.6;
+  stroke-dasharray: 4 46 24 340;
+  animation: send 14s linear infinite;
+  filter: drop-shadow(0 0 5px #29dfff);
+  translate: var(--x, 0) var(--y, 0);
+  transition: translate 0.55s var(--ease);
+}
+.chamber circle {
+  fill: white;
+  stroke: none;
+  animation: pulse 3.6s ease infinite;
+}
+@keyframes send {
+  to {
+    stroke-dashoffset: -1656;
+  }
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.1;
+    r: 2px;
+  }
+}
+.home .environment {
+  --shade: linear-gradient(90deg, #040d13a8 8%, #040d13a6 43%, transparent 64%);
+}
+.home .environment:after {
+  transition: background-color 0.35s var(--ease);
+}
+.home .environment:not(.dimmed):before,
+.about .environment:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    transparent 54%,
+    color-mix(in srgb, var(--bg) 58%, transparent) 70%,
+    color-mix(in srgb, var(--bg) 35%, transparent)
+  );
+}
+.about .environment:before {
+  background: linear-gradient(
+    transparent 75%,
+    color-mix(in srgb, var(--bg) 54%, transparent)
+  );
+}
+.home .environment.dimmed:after {
+  background-color: color-mix(in srgb, var(--bg) 71%, transparent);
+}
+.contact .environment img {
+  object-position: 53% top;
+}
+[data-pal="daylight"] .environment {
+  background: #eff7f8;
+}
+.environment .palette {
+  width: 0;
+  height: 0;
+}
+[data-pal="daylight"] .backdrop img {
+  filter: url("#daylight-stone");
+}
+/* Soften intersections with the reading columns, leaving the outer edges clear. */
+[data-pal="daylight"] .work .environment {
+  --shade: radial-gradient(ellipse 46% 26% at 31% 27%, #f7fbfc80, transparent);
+}
+[data-pal="daylight"] .about .environment {
+  --shade:
+    radial-gradient(ellipse 14% 35% at 10% 28%, #f7fbfccc 20%, transparent),
+    radial-gradient(ellipse 26% 32% at 83% 91%, #f7fbfcc4 25%, transparent);
+}
+[data-pal="daylight"] .experience .environment {
+  --shade:
+    radial-gradient(ellipse 30% 25% at 76% 40%, #f7fbfcbd 21%, transparent),
+    radial-gradient(ellipse 21% 19% at 78% 91%, #f7fbfc94, transparent);
+}
+[data-pal="daylight"]
+  :is(#experience, #about, #work .sh, .shell:not(.home) footer) {
+  text-shadow:
+    0 0 3px #f7fbfc,
+    0 0 7px #f7fbfc;
+}
+[data-pal="daylight"] :is(#experience, #about) :is(button, .btn, .film) {
+  text-shadow: none;
+}
+[data-pal="daylight"] .about .environment:before {
+  content: none;
+}
+[data-pal="daylight"] .contact .environment {
+  --shade: linear-gradient(
+    90deg,
+    transparent 45%,
+    #f3f6f95c 66%,
+    transparent 96%
+  );
+}
+@media (max-width: 720px) {
+  [data-pal="daylight"] .work .backdrop img {
+    object-position: 78% top;
+  }
+  [data-pal="daylight"] .about .environment {
+    --shade:
+      radial-gradient(ellipse 47% 21% at 76% 21%, #f7fbfc96, transparent),
+      radial-gradient(ellipse 60% 25% at 63% 91%, #f7fbfcb3, transparent);
+  }
+  [data-pal="daylight"] .experience .backdrop img {
+    object-position: 77% center;
+  }
+  [data-pal="daylight"] .experience .environment {
+    --shade: radial-gradient(
+      ellipse 59% 20% at 54% 38%,
+      #f7fbfcb3,
+      transparent
+    );
+  }
+  [data-pal="daylight"] .contact .environment {
+    --shade: linear-gradient(90deg, #f3f6f966 32%, transparent 79%);
+  }
+}
+[data-pal="daylight"] .chamber {
+  filter: invert(1) hue-rotate(175deg) saturate(0.8);
+  mix-blend-mode: multiply;
+}
+[data-pal="daylight"] .home .environment {
+  --shade: linear-gradient(90deg, #f3f6f9c9, transparent 67%);
+}
+@media (min-aspect-ratio: 2/1) {
+  .chamber {
+    top: 27%;
+    transform: translate(-86%, -27%);
+  }
+}
+@media (max-aspect-ratio: 6/5) and (min-width: 701px) {
+  .chamber {
+    width: 135%;
+    top: 32px;
+    left: 78%;
+    transform: translateX(-77%);
+    mask-image: linear-gradient(black 72%, transparent);
+  }
+  .home .environment {
+    background: var(--bg);
+  }
+}
+@media (max-width: 700px) {
+  .chamber {
+    width: min(174vw, 108svh);
+    left: 50%;
+    top: 38px;
+    transform: translateX(-77%);
+    mask-image:
+      linear-gradient(transparent, black 9%, black 54%, transparent 93%),
+      linear-gradient(90deg, transparent, black 20%, black 93%, transparent);
+    mask-composite: intersect;
+  }
+  .home .environment {
+    background: var(--bg);
+    --shade: linear-gradient(transparent 30%, #03101499 54%, transparent);
+  }
+  [data-pal="daylight"] .home .environment {
+    --shade: linear-gradient(transparent 30%, #f3f6f9aa 55%, transparent);
+  }
+  .about .backdrop img,
+  .work .backdrop img {
+    object-position: 88% top;
+  }
+  .contact .backdrop img {
+    object-position: 25% center;
+  }
+  .contact .environment {
+    --shade: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--bg) 80%, transparent),
+      color-mix(in srgb, var(--bg) 42%, transparent)
+    );
+  }
+}
+
+@media (min-width: 520px) and (max-height: 500px) and (orientation: landscape) {
+  .chamber {
+    width: min(110vw, 233svh);
+    left: 78%;
+    top: 48px;
+    transform: translateX(-77%);
+    mask-image:
+      linear-gradient(transparent, black 8%, black 70%, transparent),
+      linear-gradient(90deg, transparent, black 22%, black 94%, transparent);
+    mask-composite: intersect;
+  }
+  .home .environment {
+    background: var(--bg);
+    --shade: linear-gradient(90deg, var(--bg) 9%, transparent 66%);
+  }
+}
+@media (min-width: 2100px) {
+  .chamber {
+    width: 2100px;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    mask-image:
+      linear-gradient(90deg, transparent, black 15% 92%, transparent),
+      linear-gradient(black 64%, transparent);
+    mask-composite: intersect;
+  }
+}

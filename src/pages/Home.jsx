@@ -8,7 +8,7 @@ export default function Home({ onOpen }) {
       <div className="w">
         <Marquee />
         <section className="sec rv">
-          <div className="card sbar">
+          <div className="sbar">
             <div>
               <b>{"4+"}</b>
               <span>{"years across AI, platform and QA"}</span>
@@ -24,6 +24,41 @@ export default function Home({ onOpen }) {
             <div>
               <b>{"30%"}</b>
               <span>{"less manual verification per release"}</span>
+            </div>
+          </div>
+        </section>
+        {"\n  "}
+        <section className="sec skills-band rv">
+          <div className="sh">
+            <div>
+              <h2 className="h2">{"What I build"}</h2>
+            </div>
+          </div>
+          {"\n    "}
+          <div className="g3">
+            <div className="card pad">
+              <h3>{"AI and LLM engineering"}</h3>
+              <p>
+                {
+                  "Multi-provider LLM integration, intelligent model routing, MCP and agent-to-agent connectivity."
+                }
+              </p>
+            </div>
+            <div className="card pad">
+              <h3>{"Retrieval and data"}</h3>
+              <p>
+                {
+                  "RAG pipelines with vector stores, embeddings and reranking, backed by clean, validated data."
+                }
+              </p>
+            </div>
+            <div className="card pad">
+              <h3>{"Quality and automation"}</h3>
+              <p>
+                {
+                  "Pytest frameworks, AI-assisted test generation and load testing that keep systems trustworthy."
+                }
+              </p>
             </div>
           </div>
         </section>
@@ -153,47 +188,6 @@ export default function Home({ onOpen }) {
                   </b>
                 </li>
               </ul>
-            </div>
-          </div>
-        </section>
-        {"\n  "}
-        <section className="sec rv">
-          <div className="sh">
-            <div>
-              <h2 className="h2">{"What I do"}</h2>
-              <p className="mu" style={{ margin: "0" }}>
-                {"Three areas where I add the most value."}
-              </p>
-            </div>
-          </div>
-          {"\n    "}
-          <div className="g3">
-            <div className="card pad">
-              <div className="ic">{"{ }"}</div>
-              <h3>{"AI and LLM engineering"}</h3>
-              <p>
-                {
-                  "Multi-provider LLM integration, intelligent model routing, MCP and agent-to-agent connectivity."
-                }
-              </p>
-            </div>
-            <div className="card pad">
-              <div className="ic">{"◎"}</div>
-              <h3>{"Retrieval and data"}</h3>
-              <p>
-                {
-                  "RAG pipelines with vector stores, embeddings and reranking, backed by clean, validated data."
-                }
-              </p>
-            </div>
-            <div className="card pad">
-              <div className="ic">{"✓"}</div>
-              <h3>{"Quality and automation"}</h3>
-              <p>
-                {
-                  "Pytest frameworks, AI-assisted test generation and load testing that keep systems trustworthy."
-                }
-              </p>
             </div>
           </div>
         </section>

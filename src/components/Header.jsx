@@ -11,8 +11,8 @@ export default function Header({
     <header>
       <div className="w">
         <nav aria-label="Main">
-          <a className="lg" href="/">
-            <b>SD</b>
+          <a className="lg" href="/" aria-label="Saptarshi Dhibar home">
+            <img src="/logo-monogram.svg" alt="" width="46" height="39" />
             <span>Saptarshi Dhibar</span>
           </a>
           <ul className={"nl" + (menuOpen ? " open" : "")} id="nl">

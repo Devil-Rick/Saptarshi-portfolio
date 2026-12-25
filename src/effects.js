@@ -2,6 +2,7 @@ import { useLayoutEffect } from "react";
 
 // Visual-only DOM effects. React owns pages, project data and interactive state.
 export function useVisualEffects(page) {
+  useLayoutEffect(trackCursor, []);
   useLayoutEffect(() => {
     const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
     const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
@@ -57,7 +58,11 @@ export function useVisualEffects(page) {
       if (!disposed) measure();
     });
     frame(measure);
+    const scene = document.querySelector(".environment");
+    const hero = document.querySelector(".orbit");
     const scroll = () => {
+      if (hero)
+        scene.classList.toggle("dimmed", scrollY > hero.offsetHeight * 0.48);
       header.classList.toggle("sc", scrollY > 24);
       if (!CSS.supports("animation-timeline:scroll()")) {
         const range = document.documentElement.scrollHeight - innerHeight;
@@ -138,32 +143,18 @@ export function useVisualEffects(page) {
         { passive: true },
       );
     }
-    const cursor = document.querySelector(".cur"),
-      dot = document.querySelector(".cdot"),
-      glow = document.querySelector(".cg");
     if (fine && !reduce) {
-      let mx = innerWidth / 2,
-        my = innerHeight / 2,
-        rx = mx,
-        ry = my,
-        lastTime = 0,
-        following = false;
+      let lastTime = 0;
       on(window, "pointermove", (event) => {
         if (event.pointerType === "touch") return;
-        if (!following) {
-          following = true;
-          frame(tick);
+        const { clientX: mx, clientY: my } = event;
+        if (hero) {
+          for (const node of [hero, scene]) {
+            node.style.setProperty("--x", (mx / innerWidth - 0.5) * 10 + "px");
+            node.style.setProperty("--y", (my / innerHeight - 0.5) * 8 + "px");
+          }
         }
-        mx = event.clientX;
-        my = event.clientY;
-        cursor.classList.add("on");
-        dot.classList.add("on");
-        dot.style.transform = `translate(${mx}px,${my}px)`;
-        const target = event.target.closest?.("a,button,label,.card");
-        cursor.classList.toggle("hv", !!target?.matches("a,button,label"));
-        cursor.classList.toggle("cd", !!target?.matches(".card"));
         const inHeader = !!event.target.closest?.("header,.mdl");
-        cursor.classList.toggle("nv", inHeader);
         const now = performance.now();
         if (!inHeader && now - lastTime > 50) {
           lastTime = now;
@@ -196,21 +187,6 @@ export function useVisualEffects(page) {
         const button = event.target.closest?.(".btn");
         if (button) button.style.transform = "";
       });
-      on(window, "pointerdown", () => cursor.classList.add("dn"));
-      on(window, "pointerup", () => cursor.classList.remove("dn"));
-      on(document.documentElement, "pointerleave", () => {
-        cursor.classList.remove("on");
-        dot.classList.remove("on");
-      });
-      const tick = () => {
-        rx += (mx - rx) * 0.16;
-        ry += (my - ry) * 0.16;
-        cursor.style.transform = `translate(${rx}px,${ry}px)`;
-        glow.style.setProperty("--gx", `${rx}px`);
-        glow.style.setProperty("--gy", `${ry}px`);
-        following = Math.abs(rx - mx) + Math.abs(ry - my) > 0.1;
-        if (following) frame(tick);
-      };
     }
     return () => {
       disposed = true;
@@ -223,8 +199,124 @@ export function useVisualEffects(page) {
       document.querySelectorAll(".sbar b[data-original]").forEach((b) => {
         b.textContent = b.dataset.original;
       });
-      cursor.classList.remove("on", "dn");
-      dot.classList.remove("on");
     };
   }, [page]);
+}
+
+// The shell survives route changes. Keep a single viewport tracker for its lifetime.
+function trackCursor() {
+  const ring = document.querySelector(".cur");
+  const dot = document.querySelector(".cdot");
+  const glow = document.querySelector(".cg");
+  const enabled = matchMedia(
+    "(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)",
+  );
+  const controller = new AbortController();
+  const listen = (node, type, fn, capture = false) =>
+    node.addEventListener(type, fn, {
+      signal: controller.signal,
+      capture,
+      passive: true,
+    });
+  let x,
+    y,
+    rx,
+    ry,
+    frame = null,
+    refresh = false;
+
+  function hover(target) {
+    ring.classList.toggle(
+      "cursor--interactive",
+      !!target?.closest("a,button,label,input,select,textarea,summary"),
+    );
+    ring.classList.toggle("cursor--card", !!target?.closest(".card"));
+    ring.classList.toggle(
+      "cursor--navigation",
+      !!target?.closest("header,.mdl"),
+    );
+  }
+  function hide() {
+    if (frame !== null) cancelAnimationFrame(frame);
+    frame = null;
+    refresh = false;
+    x = undefined;
+    hover(null);
+    ring.classList.remove("cursor--visible", "cursor--pressed");
+  }
+  function placeRing() {
+    ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
+    glow.style.setProperty("--gx", rx + "px");
+    glow.style.setProperty("--gy", ry + "px");
+  }
+  function schedule() {
+    if (frame === null) frame = requestAnimationFrame(tick);
+  }
+  function tick() {
+    frame = null;
+    if (refresh) {
+      refresh = false;
+      hover(document.elementFromPoint(x, y));
+    }
+    const remaining = Math.hypot(x - rx, y - ry) > 0.25;
+    rx = remaining ? rx + (x - rx) * 0.38 : x;
+    ry = remaining ? ry + (y - ry) * 0.38 : y;
+    placeRing();
+    if (remaining) schedule();
+  }
+  function move(event) {
+    if (!enabled.matches || event.pointerType === "touch") return hide();
+    const first = x === undefined;
+    x = event.clientX;
+    y = event.clientY;
+    dot.style.transform = `translate3d(${x}px,${y}px,0)`;
+    // Cap lag synchronously, including when multiple moves arrive in one frame.
+    const distance = first ? 0 : Math.hypot(x - rx, y - ry);
+    if (first || distance > 12) {
+      rx = first ? x : x + ((rx - x) * 12) / distance;
+      ry = first ? y : y + ((ry - y) * 12) / distance;
+      placeRing();
+    }
+    hover(event.target);
+    ring.classList.add("cursor--visible");
+    if (distance) schedule();
+  }
+  function updateTarget() {
+    if (x === undefined) return;
+    if (x >= innerWidth || y >= innerHeight) return hide();
+    refresh = true;
+    schedule();
+  }
+  listen(document.documentElement, "pointerenter", move);
+  listen(document.documentElement, "pointerleave", hide);
+  listen(window, "pointermove", move);
+  listen(window, "pointerdown", (event) => {
+    move(event);
+    if (x !== undefined) ring.classList.add("cursor--pressed");
+  });
+  listen(window, "pointerup", () => ring.classList.remove("cursor--pressed"));
+  listen(window, "pointercancel", hide);
+  listen(window, "blur", hide);
+  listen(document, "visibilitychange", hide);
+  listen(enabled, "change", () => {
+    // A move can arrive before the queued media change notification.
+    if (!enabled.matches) hide();
+  });
+  listen(window, "scroll", updateTarget, true);
+  listen(window, "resize", updateTarget);
+  // Hit-test after a filter, modal or page replaces the stationary pointer's target.
+  const changes = new MutationObserver((records) => {
+    // Counter text updates cannot replace a hover target.
+    if (records.some(({ target }) => !target.matches(".sbar b")))
+      updateTarget();
+  });
+  changes.observe(document.querySelector(".shell"), {
+    childList: true,
+    subtree: true,
+  });
+  return () => {
+    changes.disconnect();
+    controller.abort();
+    hide();
+  };
 }

@@ -10,10 +10,7 @@ export default function Work({ onOpen }) {
               <i></i>
               {"Selected work"}
             </p>
-            <h1 className="h1">
-              {"Projects and "}
-              <span className="g">{"measured results."}</span>
-            </h1>
+            <h1 className="h1">{"Projects"}</h1>
             <p className="lead">
               {
                 "Engineering work from Rytqlk Technologies and Infosys, plus personal builds. Open a project for architecture and contributions. Artwork is conceptual."

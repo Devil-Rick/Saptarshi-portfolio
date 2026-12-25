@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
+import { PageEntrance } from "./components/PageEntrance";
+import PortfolioEntrance from "./components/PortfolioEntrance";
+import Environment from "./components/Environment";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import ProjectModal from "./components/ProjectModal";
@@ -127,6 +130,7 @@ export default function App({ initialPage = "home" }) {
   const profile = ["about", "contact", "experience"].includes(page);
   return (
     <div className={"shell " + (profile ? "folio " : "") + page}>
+      <PortfolioEntrance page={page} />
       <a
         className="skip-link"
         href="#main-content"
@@ -137,13 +141,16 @@ export default function App({ initialPage = "home" }) {
       >
         Skip to content
       </a>
-      <div className="orbs" aria-hidden="true">
-        <i />
-        <i />
-      </div>
+      <Environment key={page} page={page} />
       <div className="cg" aria-hidden="true" />
-      <div className="cur" aria-hidden="true" />
-      <div className="cdot" aria-hidden="true" />
+      <div className="cursor-layer" aria-hidden="true">
+        <div className="cur">
+          <span />
+        </div>
+        <div className="cdot">
+          <span />
+        </div>
+      </div>
       <div className="bar" aria-hidden="true" />
       <Header
         page={page}
@@ -158,9 +165,9 @@ export default function App({ initialPage = "home" }) {
         menuOpen={menuOpen}
         setMenuOpen={setMenuOpen}
       />
-      <main id="main-content" tabIndex={-1}>
+      <PageEntrance page={page}>
         <Page onOpen={onOpen} onSubmit={onSubmit} />
-      </main>
+      </PageEntrance>
       {selection && (
         <ProjectModal
           selection={selection}

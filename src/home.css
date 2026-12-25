@@ -1,67 +1,35 @@
-.orbit {
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-}
-.scene {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  mask-image: linear-gradient(transparent, #000 13%, #000 82%, transparent);
-}
-.scene img,
-.scene svg {
-  position: absolute;
-  width: 100%;
-  height: auto;
-  top: 52%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  translate: var(--x, 0) var(--y, 0);
-  transition: translate 0.55s var(--ease);
-}
-.scene img {
-  mask-image: linear-gradient(90deg, transparent 10%, #000 62%);
-}
-.scene svg {
-  translate: calc(var(--x, 0) * 1.45) calc(var(--y, 0) * 1.45);
-  fill: none;
-  stroke: #abfffa;
-  stroke-width: 2;
-  stroke-dasharray: 5 26 56 414;
-  animation: send 12s linear infinite;
-  filter: drop-shadow(0 0 6px #29dfff);
-}
-.scene circle {
-  fill: white;
-  stroke: none;
-  animation: pulse 3.6s ease infinite;
-}
-@keyframes send {
-  to {
-    stroke-dashoffset: -1503;
-  }
-}
-@keyframes pulse {
-  50% {
-    opacity: 0.1;
-    r: 2px;
-  }
-}
-[data-pal="daylight"] .scene {
-  filter: invert(1) hue-rotate(170deg);
-}
 .identity {
   position: relative;
-  padding: var(--section) 0;
+  padding: var(--space) 0;
   width: 53%;
   animation: fi 0.75s var(--ease);
 }
+/* Local lettering subset for Welcome and the two-line name. */
+@font-face {
+  font-family: "Saptarshi Hand";
+  src: url("/saptarshi-hand.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+.identity h1,
+.welcome {
+  font-family: "Saptarshi Hand", cursive;
+  font-weight: 400;
+  letter-spacing: normal;
+  color: #fffaf3;
+}
 .identity h1 {
   margin: 0;
-  font: 600 clamp(3.9rem, 4vw + 2rem, 6.75rem)/0.91 var(--d);
-  letter-spacing: -0.063em;
+  font-size: clamp(76px, 6.7vw, 112px);
+  line-height: 0.96;
+}
+[data-pal="daylight"] .identity h1 {
+  color: #172128;
+}
+main:focus-visible #home h1:before {
+  inset: auto auto -9px 0;
+  width: 28px;
+  height: 2px;
 }
 .identity h1 span,
 .identity h2 span {
@@ -100,7 +68,7 @@
 }
 #home .sbar {
   background: transparent;
-  border-inline: none;
+  border-bottom: var(--line);
   border-radius: 0;
 }
 #home .sbar > div {
@@ -114,21 +82,7 @@
 #home .code {
   margin-top: var(--gap);
 }
-@media (min-width: 1800px) {
-  .scene img,
-  .scene svg {
-    width: 1800px;
-  }
-}
 @media (max-width: 1050px) {
-  .scene img,
-  .scene svg {
-    width: 115%;
-    left: 47%;
-  }
-  .identity .lead {
-    font-size: 15px;
-  }
   #home .ab2 {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -136,10 +90,10 @@
 @media (max-width: 700px) {
   .identity {
     width: 100%;
-    padding: 38px 0 0;
+    padding: 18px 0 26px;
   }
   .identity h1 {
-    font-size: clamp(60px, 16vw, 80px);
+    font-size: clamp(66px, 19vw, 86px);
   }
   .identity h2 {
     margin-top: 17px;
@@ -156,25 +110,7 @@
     padding: 10px clamp(8px, 3vw, 15px);
   }
   .orbit {
-    padding-bottom: min(76vw, 390px);
-  }
-  .scene {
-    top: auto;
-    height: min(76vw, 390px);
-    max-width: 510px;
-    margin: auto;
-    mask-image: linear-gradient(transparent, #000 10%, #000 80%, transparent);
-  }
-  .scene img {
-    width: 100%;
-    left: 50%;
-    top: 53%;
-    mask-image: none;
-  }
-  .scene svg {
-    width: 192.3%;
-    left: 3.85%;
-    top: 53%;
+    padding-top: min(50vw, 31svh);
   }
   #home .mq span {
     font-size: 13px;
@@ -183,15 +119,6 @@
     padding: 14px 10px;
   }
 }
-@media (min-width: 701px) and (max-width: 1050px) {
-  .scene img {
-    mask-image:
-      linear-gradient(90deg, transparent 10%, #000 65%),
-      linear-gradient(transparent, #000 12%, #000 84%, transparent);
-    mask-composite: intersect;
-  }
-}
-
 #home .sbar {
   border-top: 0;
 }
@@ -235,5 +162,158 @@
     display: block;
     font-size: 13px;
     line-height: 1.45;
+  }
+}
+
+#home .skills-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3.6fr);
+  margin-top: var(--space);
+}
+.skills-band .sh {
+  align-items: start;
+  margin: 0;
+}
+.skills-band .g3 {
+  gap: 0;
+}
+#home :is(.skills-band, .ab2) .card {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  overflow: visible;
+}
+#home .skills-band .card {
+  padding: 4px var(--gap);
+  border-left: var(--line);
+}
+.skills-band h3:before {
+  content: "";
+  display: inline-block;
+  width: 20px;
+  height: 2px;
+  background: var(--gold);
+  vertical-align: middle;
+  margin-right: 9px;
+}
+#home .ab2 .pad {
+  padding: 0;
+}
+#home .ab2 {
+  gap: var(--space);
+}
+#home .ab2 .code {
+  border-block: var(--line);
+  background: color-mix(in srgb, var(--bg) 50%, transparent);
+}
+#home .cta {
+  border: var(--line);
+  background: color-mix(in srgb, var(--bg) 64%, transparent);
+  padding: var(--space);
+}
+#home .ab2 .fc li {
+  padding-block: var(--gap);
+}
+#home .skills-band h2 {
+  font-size: clamp(23px, 2.1vw, 34px);
+}
+#home .marquee-strip {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  border-block: var(--line);
+  gap: var(--gap);
+}
+#home .mq {
+  border: none;
+}
+.marquee-strip b {
+  color: var(--gold);
+  font: 500 0.78rem var(--m);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+.marquee-strip .mq:focus-visible {
+  mask: none;
+  overflow-x: auto;
+}
+.marquee-strip .mq:focus-visible div {
+  animation: none;
+}
+.marquee-strip .mq:focus-visible span[aria-hidden="true"] {
+  display: none;
+}
+.marquee-strip button {
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: none;
+  color: var(--fg);
+  cursor: pointer;
+}
+.marquee-strip + .sec {
+  margin-top: 0 !important;
+}
+@media (max-width: 1000px) {
+  #home .skills-band {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+@media (max-width: 700px) {
+  #home .skills-band .g3 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  #home .skills-band .card {
+    border: 0;
+    padding: 0;
+  }
+  .marquee-strip b {
+    display: none;
+  }
+  #home .marquee-strip {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-strip button,
+  #home .mq span[aria-hidden="true"] {
+    display: none;
+  }
+  #home .mq {
+    overflow: auto;
+  }
+}
+
+/* Landscape phones have enough width for the globe beside the name. */
+@media (min-width: 520px) and (max-height: 500px) and (orientation: landscape) {
+  .orbit {
+    padding-top: 0;
+  }
+  .identity {
+    width: 58%;
+    padding: 16px 0;
+  }
+  .identity h1 {
+    font-size: clamp(52px, 8vw, 72px);
+  }
+  .identity .lb {
+    font-size: 10px;
+    margin-bottom: 12px;
+  }
+  .identity h2 {
+    margin-top: 12px;
+    font-size: clamp(18px, 2.6vw, 23px);
+  }
+  .identity .lead {
+    margin-block: 10px;
+  }
+  .identity .btn {
+    padding: 10px 12px;
+  }
+  #home .identity .row {
+    gap: 8px;
   }
 }

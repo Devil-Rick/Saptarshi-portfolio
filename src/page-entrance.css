@@ -1,0 +1,122 @@
+/* Keep the fixed environment out of the old full-page translation. */
+:root:has(.shell:not(.home))::view-transition-old(root) {
+  display: none;
+}
+:root:has(.shell:not(.home))::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+:root:has(.shell:not(.home))::view-transition-group(root) {
+  animation-duration: 90ms;
+}
+
+.work-shutters,
+.contact-trails {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: clip;
+}
+.work-shutters {
+  z-index: 35;
+}
+.work-shutters i {
+  opacity: 0;
+  position: absolute;
+  inset: 0 42% 0 0;
+  background:
+    linear-gradient(
+      102deg,
+      transparent 30%,
+      #099caa18 68%,
+      #30f9ff48 75%,
+      transparent 85%
+    ),
+    repeating-linear-gradient(
+      102deg,
+      transparent 0 16%,
+      #283e4144 16.1%,
+      #02070966 16.3%
+    ),
+    url("./concrete.svg"),
+    linear-gradient(112deg, #070e14, #112428 78%, #0d191f);
+  clip-path: polygon(0 0, 100% 0, 73% 100%, 0 100%);
+}
+.work-shutters i:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#1a4956, #7cffff 49%, #1c969c);
+  clip-path: polygon(99.6% 0, 100% 0, 73% 100%, 72.6% 100%);
+}
+.work-shutters i:last-child {
+  inset: 0 0 0 42%;
+  rotate: 180deg;
+}
+[data-pal="daylight"] .work-shutters i {
+  background-color: #d7e6e6;
+  background-blend-mode: normal, soft-light, overlay, screen;
+}
+
+#about .ink-heading span {
+  position: relative;
+  width: fit-content;
+}
+#about .ink-heading span:first-child {
+  color: inherit;
+}
+.ink-heading svg {
+  position: absolute;
+  left: 0;
+  top: 93%;
+  width: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.ink-heading path {
+  opacity: 0;
+  fill: none;
+  stroke: var(--gold);
+  stroke-linecap: round;
+  stroke-width: 2;
+  stroke-dasharray: 1;
+}
+.modules path {
+  transform-box: fill-box;
+}
+.contact-trails {
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(
+    90deg,
+    transparent 18%,
+    black 35% 57%,
+    transparent 76%
+  );
+  z-index: -1;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-dasharray: 0.32 1.02;
+}
+.contact-trails path {
+  opacity: 0;
+  filter: drop-shadow(0 0 6px var(--gold));
+}
+.contact-trails path:nth-child(2) {
+  stroke-width: 1;
+  stroke-dasharray: 0.14 1.2;
+}
+.contact-trails path:last-child {
+  stroke-dasharray: 0.19 1.15;
+}
+@media (max-width: 720px) {
+  .contact-trails {
+    top: 8%;
+    left: 25%;
+    height: 85%;
+    width: 120%;
+    mask-image: linear-gradient(90deg, transparent 17%, black 38%);
+  }
+}

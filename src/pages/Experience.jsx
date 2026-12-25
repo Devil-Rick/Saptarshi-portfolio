@@ -1,4 +1,6 @@
+import { TimelineNode } from "../components/PageEntrance";
 import { useState } from "react";
+import { projects } from "../data";
 import { roles } from "../career";
 
 const overview = [
@@ -57,7 +59,30 @@ const overview = [
     ],
   ],
 ];
-export default function Experience() {
+const related = [
+  [0, 1, 2, 3],
+  [4, 5, 6],
+  [9, 10],
+];
+const delivery = [
+  [
+    "Gateway and model routing",
+    "I unified Azure OpenAI and other providers behind Chat Completions and Responses APIs. I built regex, LLM and hybrid classifiers to select a model tier and a knowledge classifier to pick relevant sources.",
+  ],
+  [
+    "Tools and agents",
+    "I added authentication, credential handling and access controls to MCP server registration. For A2A discovery I retained each agent’s capabilities, connection metadata and advertised endpoint.",
+  ],
+  [
+    "Retrieval and context",
+    "I prototyped a pipeline that chunks documents, embeds them and reranks results from Azure AI Search and Milvus before passing context to a model.",
+  ],
+  [
+    "Evaluation and monitoring",
+    "I built a mock LLM framework to validate routing under concurrency. I measured P50 and P90 latency and throughput alongside Docker CPU and memory, and built React dashboards for request volume, tokens, provider cost and tool usage.",
+  ],
+];
+export default function Experience({ onOpen }) {
   const [active, set] = useState(0);
   return (
     <section className="view w" id="experience">
@@ -69,15 +94,22 @@ export default function Experience() {
         </p>
       </div>
       <div className="career">
-        <div className="roles" role="group" aria-label="Select a role">
+        <div
+          className="roles"
+          style={{ "--role-count": roles.length }}
+          role="group"
+          aria-label="Select a role"
+        >
           {roles.map(({ title, org, dates }, i) => (
             <button
               key={org}
+              style={{ "--role-index": i }}
               aria-pressed={active === i}
               aria-controls="contributions"
               title={dates}
               onClick={() => set(i)}
             >
+              <TimelineNode />
               <strong>{overview[i][0]}</strong>
               {title.split(",")[0]}
             </button>
@@ -87,7 +119,9 @@ export default function Experience() {
           {roles.map(({ title, org, dates, contributions, tools }, i) => (
             <article key={org} inert={active !== i} aria-hidden={active !== i}>
               <h2>{title.split(",")[0]}</h2>
-              <p className="org-name">{org}</p>
+              <p className="org-name">
+                {org} <small>{dates}</small>
+              </p>
               <p>{overview[i][1]}</p>
               <ul className="bl">
                 {overview[i][2].map(([name, body]) => (
@@ -117,15 +151,69 @@ export default function Experience() {
           Prior achievements at<strong>Infosys</strong>
         </div>
         <div>
-          <b>110+</b>automated tests
+          <b>110+</b>automated tests in the Pytest framework
         </div>
         <div>
-          <b>150+</b>AI-assisted test cases
+          <b>150+</b>AI-assisted test cases reviewed for accuracy and duplicates
         </div>
         <div>
-          <b>30%</b>less manual verification
+          <b>30%</b>less manual verification per release after automating 50+
+          checks
         </div>
       </div>
+      <section className="delivery">
+        <h2>Current AI engineering work</h2>
+        <div className="deliverables">
+          {delivery.map(([title, body]) => (
+            <div key={title}>
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </div>
+          ))}
+        </div>
+        <p className="role-tools">{roles[0].tools.join(" · ")}</p>
+        <CaseLinks ids={related[0]} onOpen={onOpen} />
+      </section>
+      <section className="history">
+        <h2>Career history</h2>
+        {roles.slice(1).map(({ org, dates, title, tools }, i) => (
+          <div className="past" key={org}>
+            <div>
+              <span>{dates}</span>
+              <h3>{title}</h3>
+              <p>{org}</p>
+            </div>
+            <div>
+              <p>
+                {i === 0
+                  ? "I built backend validation and billing reconciliation checks with Python, Pandas and SQL. These checks reduced escaped data defects by 25%. Reusable test preparation, batch execution and reporting utilities improved framework stability by 20%. I also ran 250+ tests per sprint and logged 35+ defects with root-cause analysis in JIRA."
+                  : "I cleaned and validated more than 50,000 records, wrote reusable ETL scripts that cut preprocessing time by 25%, and used SQL to investigate anomalies. I reported findings with Matplotlib and Seaborn and verified end-to-end data flow for models deployed through Flask."}
+              </p>
+              <p className="role-tools">{tools.join(" · ")}</p>
+              <CaseLinks ids={related[i + 1]} onOpen={onOpen} />
+            </div>
+          </div>
+        ))}
+        <a className="btn" href="/projects/">
+          Explore all projects ↗
+        </a>
+      </section>
     </section>
+  );
+}
+function CaseLinks({ ids, onOpen }) {
+  return (
+    <div className="case-links">
+      {ids.map((id) => (
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          key={id}
+          onClick={() => onOpen(ids, id)}
+        >
+          {projects[id][0]} ↗
+        </button>
+      ))}
+    </div>
   );
 }

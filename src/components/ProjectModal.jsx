@@ -69,20 +69,22 @@ export default function ProjectModal({ selection, setSelection, onClose }) {
         aria-modal="true"
         aria-labelledby="mtitle"
       >
-        <button
-          ref={close}
-          className="mx"
-          aria-label="Close details"
-          onClick={onClose}
-        >
-          ✕
-        </button>
-        <div>
+        <div className="modal-bar">
+          <button
+            ref={close}
+            className="mx"
+            aria-label="Close details"
+            onClick={onClose}
+          >
+            ✕
+          </button>
           <span className={`org o-${p[7]}`}>
             <i />
             {p[6]}
             {p[9] && ` · ${p[9]}`}
           </span>
+        </div>
+        <div>
           <h2 id="mtitle">{p[0]}</h2>
           <p className="mu m-0">{p[3]}</p>
           <div className="mres">

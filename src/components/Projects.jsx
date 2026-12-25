@@ -23,9 +23,11 @@ export function ProjectGrid({
   onOpen,
   showArtwork = false,
   Heading = "h2",
+  compact = false,
+  collection = indices,
 }) {
   return (
-    <div className="g3 gallery">
+    <div className={compact ? "gallery index-list" : "gallery features"}>
       {indices.map((index) => {
         const p = projects[index];
         return (
@@ -33,7 +35,7 @@ export function ProjectGrid({
             <button
               className="open-project"
               aria-label={`View details: ${p[0]}`}
-              onClick={() => onOpen(indices, index)}
+              onClick={() => onOpen(collection, index)}
             />
             <div className={showArtwork ? "v project-cover" : `v v${p[5]}`}>
               {showArtwork &&
@@ -75,6 +77,8 @@ export function ProjectBrowser({ onOpen }) {
   const indices = [8, 0, 2, 1, 3, 4, 5, 6, 9, 10, 7].filter((i) =>
     matchesFilter(projects[i], filter),
   );
+  const featured = indices.filter((i) => i === 0 || i === 8);
+  const remaining = indices.filter((i) => !featured.includes(i));
   useLayoutEffect(() => {
     const move = () => {
       const button = container.current?.querySelector("button.on");
@@ -131,11 +135,31 @@ export function ProjectBrowser({ onOpen }) {
             </button>
           ))}
         </div>
+        <p className="cnt" aria-live="polite">
+          Showing {indices.length} of {projects.length} projects
+        </p>
       </div>
-      <p className="cnt" aria-live="polite">
-        Showing {indices.length} of {projects.length} projects
-      </p>
-      <ProjectGrid indices={indices} onOpen={onOpen} showArtwork />
+      {featured.length > 0 && (
+        <ProjectGrid
+          indices={featured}
+          collection={indices}
+          onOpen={onOpen}
+          showArtwork
+        />
+      )}
+      {remaining.length > 0 && (
+        <>
+          <h2 className="index-heading">Project index</h2>
+          <ProjectGrid
+            indices={remaining}
+            collection={indices}
+            compact
+            onOpen={onOpen}
+            showArtwork
+            Heading="h3"
+          />
+        </>
+      )}
     </>
   );
 }

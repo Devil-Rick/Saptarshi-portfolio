@@ -1,39 +1,35 @@
+import { InkHeading } from "../components/PageEntrance";
+import Intro from "../components/Intro";
+import { Expertise, Practice } from "../components/Engineering";
 import Ecosystem from "../components/Ecosystem";
 import { Icon } from "../components/ProfileParts";
 export default function About({ onOpen }) {
   return (
     <section className="view w" id="about">
-      <div className="about-title">
-        <h1>
-          Saptarshi <br />
-          Dhibar
-        </h1>
-        <p>AI Engineer &amp; Python Developer</p>
-      </div>
-      <div className="bio">
+      <div className="about-intro">
         <div className="story">
           <div className="kicker">About</div>
-          <h2>How I build</h2>
+          <InkHeading lead="The engineer behind" accent="the systems." />
+          <p className="role-label">AI Engineer &amp; Python Developer</p>
           <p>
-            I’m based in Pune, India, with about four years across AI
-            engineering, platform engineering and test automation. My work spans
-            LLM gateways, model routing, agent integrations and retrieval
-            pipelines. I design the APIs that connect these parts and test how
-            they work together.
+            I’m Saptarshi Dhibar, based in Pune, India. I started in QA and data
+            validation at Infosys. Writing automated tests taught me to trace a
+            failure back to the data and the decisions behind it.
           </p>
           <p>
-            I started in QA and data validation at Infosys. That experience
-            shapes how I evaluate model outputs, check the data behind an answer
-            and measure P50 and P90 latency under load.
-          </p>
-          <p>
-            I track token costs and provider usage in dashboards. I also use
-            Claude and Codex for development and review their output before
-            shipping.
+            Today I build enterprise AI infrastructure with Python, from
+            multi-provider gateways and intelligent model routing to agent
+            integrations and retrieval pipelines. I use Claude and Codex in
+            development and review their output before shipping.
           </p>
         </div>
+        <Intro />
+      </div>
+      <div className="bio">
+        <Expertise />
         <Ecosystem onOpen={onOpen} />
       </div>
+      <Practice />
       <div className="education">
         <h2 className="kicker">Education &amp; certification</h2>
         <div>
