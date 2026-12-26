@@ -400,48 +400,12 @@
     gap: 20px;
   }
 }
-@media (max-width: 720px) {
+@media (max-width: 768px) {
   .education,
   #contact,
   .career {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--gap);
-  }
-  /* Connect nodes in the grid's coordinate space, outside each tap target. */
-  .roles {
-    position: relative;
-    grid-template-columns: repeat(var(--role-count), minmax(0, 1fr));
-  }
-  .roles button {
-    position: static;
-    --center: calc((var(--role-index) + 0.5) * 100% / var(--role-count));
-    border: 0;
-    border-bottom: 2px solid transparent;
-    text-align: center;
-    padding: 26px 2px 10px;
-    font-size: 0.8rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  .roles button + button {
-    margin: 0;
-  }
-  .roles strong {
-    font-family: var(--f);
-    text-wrap: balance;
-    font-size: clamp(0.72rem, 2.9vw, 0.92rem);
-  }
-  .roles .role-node {
-    top: 6px;
-    left: calc(var(--center) - 6px);
-  }
-  .roles .role-line {
-    left: var(--center);
-    top: 11.5px;
-    height: 1px;
-    width: calc(100% / var(--role-count));
-    transform-origin: left;
   }
   #contributions {
     border: 0;
@@ -500,9 +464,6 @@
   }
 }
 @media (max-width: 320px) {
-  .roles strong {
-    min-height: 2.7em;
-  }
   .prior > div + div {
     padding: 0 3px;
   }

@@ -8,7 +8,16 @@ export default function Header({
   page,
 }) {
   return (
-    <header>
+    <header
+      onBlur={(event) => {
+        if (
+          menuOpen &&
+          event.relatedTarget &&
+          !event.currentTarget.contains(event.relatedTarget)
+        )
+          setMenuOpen(false);
+      }}
+    >
       <div className="w">
         <nav aria-label="Main">
           <a className="lg" href="/" aria-label="Saptarshi Dhibar home">
@@ -28,6 +37,16 @@ export default function Header({
                 </a>
               </li>
             ))}
+            <li className="mobile-resume">
+              <a
+                className="nk"
+                href={resume}
+                download
+                onClick={() => setMenuOpen(false)}
+              >
+                Resume <Icon name="download" />
+              </a>
+            </li>
           </ul>
           <div className="rt">
             <button

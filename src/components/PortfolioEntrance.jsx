@@ -122,6 +122,7 @@ function Panels() {
     <div className="entrance-scene" aria-hidden="true">
       {["left", "right"].map((side) => (
         <div className={"portal-panel portal-" + side} key={side}>
+          <div className="portal-art" />
           <div className="portal-wall" />
           <div className="portal-floor" />
         </div>

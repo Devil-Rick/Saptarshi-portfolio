@@ -84,6 +84,11 @@ export function ProjectBrowser({ onOpen }) {
       const button = container.current?.querySelector("button.on");
       const indicator = container.current?.querySelector(".seg-ind");
       if (button && indicator) {
+        const rail = container.current;
+        if (rail.scrollWidth > rail.clientWidth) {
+          rail.scrollLeft =
+            button.offsetLeft - (rail.clientWidth - button.offsetWidth) / 2;
+        } else rail.scrollLeft = 0;
         indicator.style.width = `${button.offsetWidth}px`;
         indicator.style.height = `${button.offsetHeight}px`;
         indicator.style.transform = `translate(${button.offsetLeft}px, ${button.offsetTop}px)`;

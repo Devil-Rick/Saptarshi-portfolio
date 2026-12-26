@@ -40,6 +40,12 @@ export function useVisualEffects(page) {
         `${header.offsetHeight}px`,
       );
       moveNav();
+      if (hero && innerWidth <= 768) {
+        scene.style.setProperty(
+          "--orbit-end",
+          hero.offsetTop + hero.offsetHeight + "px",
+        );
+      }
     };
     on(nav, "pointerover", (event) => {
       const a = event.target.closest("a");
@@ -60,6 +66,7 @@ export function useVisualEffects(page) {
     frame(measure);
     const scene = document.querySelector(".environment");
     const hero = document.querySelector(".orbit");
+    if (hero) resize.observe(hero);
     const scroll = () => {
       if (hero)
         scene.classList.toggle("dimmed", scrollY > hero.offsetHeight * 0.48);

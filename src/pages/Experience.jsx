@@ -1,5 +1,5 @@
 import { TimelineNode } from "../components/PageEntrance";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { projects } from "../data";
 import { roles } from "../career";
 
@@ -83,7 +83,9 @@ const delivery = [
   ],
 ];
 export default function Experience({ onOpen }) {
-  const [active, set] = useState(0);
+  const [selected, set] = useState(0);
+  const mobile = useSyncExternalStore(subscribe, compactTimeline, () => false);
+  const active = mobile ? selected : (selected ?? 0);
   return (
     <section className="view w" id="experience">
       <div className="career-heading">
@@ -93,59 +95,42 @@ export default function Experience({ onOpen }) {
           systems with Python.
         </p>
       </div>
-      <div className="career">
-        <div
-          className="roles"
-          style={{ "--role-count": roles.length }}
-          role="group"
-          aria-label="Select a role"
-        >
-          {roles.map(({ title, org, dates }, i) => (
-            <button
-              key={org}
-              style={{ "--role-index": i }}
-              aria-pressed={active === i}
-              aria-controls="contributions"
-              title={dates}
-              onClick={() => set(i)}
-            >
-              <TimelineNode />
-              <strong>{overview[i][0]}</strong>
-              {title.split(",")[0]}
-            </button>
-          ))}
+      {mobile ? (
+        <Milestones active={active} set={set} onOpen={onOpen} />
+      ) : (
+        <div className="career">
+          <div className="roles" role="group" aria-label="Select a role">
+            {roles.map(({ title, org, dates }, i) => (
+              <button
+                key={org}
+                aria-pressed={active === i}
+                aria-controls="contributions"
+                title={dates}
+                onClick={() => set(i)}
+              >
+                <TimelineNode />
+                <strong>{overview[i][0]}</strong>
+                {title.split(",")[0]}
+              </button>
+            ))}
+          </div>
+          <div id="contributions" aria-live="polite">
+            {roles.map(({ title, org, dates }, i) => (
+              <article
+                key={org}
+                inert={active !== i}
+                aria-hidden={active !== i}
+              >
+                <h2>{title.split(",")[0]}</h2>
+                <p className="org-name">
+                  {org} <small>{dates}</small>
+                </p>
+                <RoleDetails i={i} active={active} />
+              </article>
+            ))}
+          </div>
         </div>
-        <div id="contributions" aria-live="polite">
-          {roles.map(({ title, org, dates, contributions, tools }, i) => (
-            <article key={org} inert={active !== i} aria-hidden={active !== i}>
-              <h2>{title.split(",")[0]}</h2>
-              <p className="org-name">
-                {org} <small>{dates}</small>
-              </p>
-              <p>{overview[i][1]}</p>
-              <ul className="bl">
-                {overview[i][2].map(([name, body]) => (
-                  <li key={name}>
-                    <b>{name}</b> — {body}
-                  </li>
-                ))}
-              </ul>
-              <details key={active}>
-                <summary>Full contributions &amp; tools</summary>
-                <strong>
-                  {dates} · {title}
-                </strong>
-                <ul>
-                  {contributions.map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ul>
-                <p>{tools.join(" · ")}</p>
-              </details>
-            </article>
-          ))}
-        </div>
-      </div>
+      )}
       <div className="prior">
         <div>
           Prior achievements at<strong>Infosys</strong>
@@ -161,43 +146,51 @@ export default function Experience({ onOpen }) {
           checks
         </div>
       </div>
-      <section className="delivery">
-        <h2>Current AI engineering work</h2>
-        <div className="deliverables">
-          {delivery.map(([title, body]) => (
-            <div key={title}>
-              <h3>{title}</h3>
-              <p>{body}</p>
-            </div>
-          ))}
-        </div>
-        <p className="role-tools">{roles[0].tools.join(" · ")}</p>
-        <CaseLinks ids={related[0]} onOpen={onOpen} />
-      </section>
-      <section className="history">
-        <h2>Career history</h2>
-        {roles.slice(1).map(({ org, dates, title, tools }, i) => (
-          <div className="past" key={org}>
-            <div>
-              <span>{dates}</span>
-              <h3>{title}</h3>
-              <p>{org}</p>
-            </div>
-            <div>
-              <p>
-                {i === 0
-                  ? "I built backend validation and billing reconciliation checks with Python, Pandas and SQL. These checks reduced escaped data defects by 25%. Reusable test preparation, batch execution and reporting utilities improved framework stability by 20%. I also ran 250+ tests per sprint and logged 35+ defects with root-cause analysis in JIRA."
-                  : "I cleaned and validated more than 50,000 records, wrote reusable ETL scripts that cut preprocessing time by 25%, and used SQL to investigate anomalies. I reported findings with Matplotlib and Seaborn and verified end-to-end data flow for models deployed through Flask."}
-              </p>
-              <p className="role-tools">{tools.join(" · ")}</p>
-              <CaseLinks ids={related[i + 1]} onOpen={onOpen} />
-            </div>
-          </div>
-        ))}
-        <a className="btn" href="/projects/">
+      {mobile ? (
+        <a className="btn all-projects" href="/projects/">
           Explore all projects ↗
         </a>
-      </section>
+      ) : (
+        <>
+          <section className="delivery">
+            <h2>Current AI engineering work</h2>
+            <div className="deliverables">
+              {delivery.map(([title, body]) => (
+                <div key={title}>
+                  <h3>{title}</h3>
+                  <p>{body}</p>
+                </div>
+              ))}
+            </div>
+            <p className="role-tools">{roles[0].tools.join(" · ")}</p>
+            <CaseLinks ids={related[0]} onOpen={onOpen} />
+          </section>
+          <section className="history">
+            <h2>Career history</h2>
+            {roles.slice(1).map(({ org, dates, title, tools }, i) => (
+              <div className="past" key={org}>
+                <div>
+                  <span>{dates}</span>
+                  <h3>{title}</h3>
+                  <p>{org}</p>
+                </div>
+                <div>
+                  <p>
+                    {i === 0
+                      ? "I built backend validation and billing reconciliation checks with Python, Pandas and SQL. These checks reduced escaped data defects by 25%. Reusable test preparation, batch execution and reporting utilities improved framework stability by 20%. I also ran 250+ tests per sprint and logged 35+ defects with root-cause analysis in JIRA."
+                      : "I cleaned and validated more than 50,000 records, wrote reusable ETL scripts that cut preprocessing time by 25%, and used SQL to investigate anomalies. I reported findings with Matplotlib and Seaborn and verified end-to-end data flow for models deployed through Flask."}
+                  </p>
+                  <p className="role-tools">{tools.join(" · ")}</p>
+                  <CaseLinks ids={related[i + 1]} onOpen={onOpen} />
+                </div>
+              </div>
+            ))}
+            <a className="btn" href="/projects/">
+              Explore all projects ↗
+            </a>
+          </section>
+        </>
+      )}
     </section>
   );
 }
@@ -214,6 +207,116 @@ function CaseLinks({ ids, onOpen }) {
           {projects[id][0]} ↗
         </button>
       ))}
+    </div>
+  );
+}
+
+const compactQuery =
+  "(max-width: 768px), (max-width: 950px) and (max-height: 500px) and (pointer: coarse)";
+function compactTimeline() {
+  return matchMedia(compactQuery).matches;
+}
+function subscribe(notify) {
+  const query = matchMedia(compactQuery);
+  query.addEventListener("change", notify);
+  return () => query.removeEventListener("change", notify);
+}
+
+function RoleDetails({ i, active, mobile }) {
+  const { title, dates, contributions, tools } = roles[i];
+  return (
+    <>
+      <p>{overview[i][1]}</p>
+      <ul className="bl">
+        {overview[i][2].map(([name, body]) => (
+          <li key={name}>
+            <b>{name}</b> — {body}
+          </li>
+        ))}
+      </ul>
+      <details key={mobile ? i : active}>
+        <summary>Full contributions &amp; tools</summary>
+        {!mobile && (
+          <strong>
+            {dates} · {title}
+          </strong>
+        )}
+        <ul>
+          {contributions.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+        {mobile &&
+          i === 0 &&
+          delivery.map(([label, body]) => (
+            <p key={label}>
+              <b>{label}</b> — {body}
+            </p>
+          ))}
+        <p>{tools.join(" · ")}</p>
+      </details>
+    </>
+  );
+}
+
+function Milestones({ active, set, onOpen }) {
+  return (
+    <div className="milestones" id="contributions">
+      {roles.map(({ org, title, dates }, i) => {
+        const expanded = active === i;
+        return (
+          <section key={org} className="milestone">
+            {i < roles.length - 1 && (
+              <span className="role-line" aria-hidden="true" />
+            )}
+            <h2>
+              <button
+                type="button"
+                id={"job-" + i}
+                aria-expanded={expanded}
+                aria-controls={"work-" + i}
+                onClick={(event) => {
+                  const button = event.currentTarget;
+                  set(expanded ? null : i);
+                  // The preceding open panel may collapse above the viewport.
+                  requestAnimationFrame(async () => {
+                    const panels = button.closest(".milestones");
+                    if (!panels) return;
+                    await Promise.allSettled(
+                      [...panels.querySelectorAll(".milestone-body")].flatMap(
+                        (panel) => panel.getAnimations().map((a) => a.finished),
+                      ),
+                    );
+                    if (
+                      button.getAttribute("aria-expanded") === "true" &&
+                      button.getBoundingClientRect().top < 80
+                    )
+                      button.scrollIntoView({ block: "start" });
+                  });
+                }}
+              >
+                <span className="role-node" aria-hidden="true" />
+                <span className="job-dates">{dates}</span>
+                <span className="job-title">{title}</span>
+                <span className="job-company">{org}</span>
+              </button>
+            </h2>
+            <div
+              className="milestone-body"
+              id={"work-" + i}
+              aria-labelledby={"job-" + i}
+              role="region"
+              inert={!expanded}
+              aria-hidden={!expanded}
+            >
+              <div>
+                <RoleDetails i={i} active={active} mobile />
+                <CaseLinks ids={related[i]} onOpen={onOpen} />
+              </div>
+            </div>
+          </section>
+        );
+      })}
     </div>
   );
 }

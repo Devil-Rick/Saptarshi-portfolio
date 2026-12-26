@@ -134,12 +134,11 @@ function about(play) {
 }
 
 function experience(play) {
-  const horizontal = matchMedia("(max-width:720px)").matches;
   play(
-    ".roles button:not(:last-child) .role-line",
+    ".roles button:not(:last-child) .role-line, .milestones .role-line",
     [
       {
-        transform: horizontal ? "scaleX(0)" : "scaleY(0)",
+        transform: "scaleY(0)",
         backgroundColor: "var(--gold)",
       },
       { transform: "none", backgroundColor: "var(--gold)", offset: 0.8 },
@@ -252,7 +251,9 @@ export function PageEntrance({ page, children }) {
         );
       });
     }
+    let pending;
     const stop = () => {
+      cancelAnimationFrame(pending);
       for (const animation of animations) animation.cancel();
       reduced.removeEventListener("change", stop);
       root.removeEventListener("pointerdown", stop, true);
@@ -261,17 +262,23 @@ export function PageEntrance({ page, children }) {
     const onFocus = (event) => {
       if (event.target !== root) stop();
     };
-    try {
-      start(play);
-    } catch {
-      // Leave the route usable if a browser rejects a keyframe.
-      stop();
-      return;
+    function begin() {
+      try {
+        start(play);
+      } catch {
+        // Leave the route usable if a browser rejects a keyframe.
+        stop();
+        return;
+      }
+      Promise.allSettled(animations.map((a) => a.finished)).then(stop);
     }
     reduced.addEventListener("change", stop);
     root.addEventListener("pointerdown", stop, true);
     root.addEventListener("focusin", onFocus);
-    Promise.allSettled(animations.map((a) => a.finished)).then(stop);
+    // Allow the compact timeline to hydrate before collecting its nodes.
+    if (page === "experience" && matchMedia("(max-width: 950px)").matches)
+      pending = requestAnimationFrame(begin);
+    else begin();
     return stop;
   }, [page]);
 

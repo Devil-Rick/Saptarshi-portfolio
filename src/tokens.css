@@ -227,7 +227,8 @@ footer [aria-current] {
     display: none;
   }
 }
-@media (max-width: 900px) {
+@media (max-width: 900px),
+  (max-width: 950px) and (max-height: 500px) and (pointer: coarse) {
   header nav {
     min-height: 56px;
     grid-template-columns: 1fr 0 auto;

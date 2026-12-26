@@ -1,0 +1,729 @@
+/* Compact navigation keeps the icon artwork inside 44px hit targets. */
+.mobile-resume,
+.resume-short {
+  display: none;
+}
+@media (min-width: 901px) and (max-width: 1199px) and (pointer: coarse) {
+  header nav .nl a.nk {
+    padding-block: 15px;
+  }
+}
+@media (max-width: 900px),
+  (max-width: 950px) and (max-height: 500px) and (pointer: coarse) {
+  html {
+    scroll-padding-top: calc(var(--hh, 56px) + env(safe-area-inset-top) + 20px);
+  }
+  header {
+    padding-top: 0;
+    top: calc(7px + env(safe-area-inset-top));
+    margin-top: calc(9px + env(safe-area-inset-top));
+    border-radius: 16px;
+    border-color: color-mix(in srgb, var(--mute) 29%, transparent);
+    background: color-mix(in srgb, var(--bg) 80%, transparent);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+  header .w {
+    padding-inline: 12px 5px;
+  }
+  header nav {
+    min-height: 52px;
+  }
+  .lg {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .lg img {
+    width: 39px;
+    height: auto;
+  }
+  .rt {
+    gap: 0;
+  }
+  .rt .cv {
+    display: none;
+  }
+  .rt :is(.tgl, .mb) {
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 12px;
+  }
+  .rt .glyph {
+    width: 19px;
+    height: 19px;
+  }
+  .rt .mb i {
+    width: 19px;
+  }
+  header nav .nl.open {
+    max-height: calc(
+      100dvh - 86px - env(safe-area-inset-top) - env(safe-area-inset-bottom)
+    );
+    padding: 9px;
+    overscroll-behavior: contain;
+  }
+  header nav .nl a.nk {
+    min-height: 44px;
+    font-size: 16px;
+  }
+  .mobile-resume {
+    display: block;
+  }
+  header nav .mobile-resume a.nk {
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: color-mix(in srgb, var(--gold) 9%, transparent);
+  }
+  .mobile-resume .glyph {
+    width: 17px;
+    height: 17px;
+  }
+  .nl a:focus-visible {
+    outline-offset: -2px;
+  }
+  .shell .btn {
+    min-height: 46px;
+    line-height: 1.35;
+    padding: 11px 14px;
+    border-radius: 11px;
+    gap: 8px;
+    text-align: center;
+    text-wrap: balance;
+  }
+  #home .ab2 .row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  #home .ab2 .row .p {
+    grid-row: 1;
+    grid-column: 1/-1;
+  }
+  .resume-long {
+    display: none;
+  }
+  .resume-short {
+    display: inline;
+  }
+  #home .sbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #home .sbar > div {
+    padding: 18px clamp(12px, 4vw, 24px);
+  }
+  #home .sbar > div:nth-child(3) {
+    border-left: 0;
+  }
+  #home .sbar > div:nth-child(n + 3) {
+    border-top: var(--line);
+  }
+  #home .sbar span {
+    display: block;
+    font-size: clamp(13px, 3.5vw, 15px);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+}
+@media (max-width: 900px) and (max-height: 480px),
+  (max-width: 950px) and (max-height: 500px) and (pointer: coarse) {
+  header nav .nl.open {
+    display: grid;
+  }
+  header nav .nl.open {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  header nav .nl a.nk {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+  header nav .nl a.nk.on:after {
+    display: none;
+  }
+}
+@media (max-width: 400px) and (max-height: 430px) {
+  header nav .nl.open {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) and (orientation: portrait) {
+  .entrance {
+    height: 100dvh;
+    padding: env(safe-area-inset-top) 0 calc(4dvh + env(safe-area-inset-bottom));
+    gap: clamp(20px, 3.6dvh, 36px);
+    --slant: 8vw;
+  }
+  .entrance .entrance-mark {
+    width: min(32vw, 17svh, 160px);
+  }
+  .entrance .btn {
+    letter-spacing: 0.01em;
+    font-size: 16px;
+  }
+}
+
+/* The portrait globe travels out with the hero. Keep its image and SVG on
+   one plane, with the upper half of the illustration behind the name. */
+@media (max-width: 768px) {
+  .home {
+    --globe-size: calc(78vw + 22px);
+    --section: 44px;
+  }
+  .home .orbit {
+    padding: 0 0 var(--globe-size);
+  }
+  .home .environment {
+    position: absolute;
+    bottom: auto;
+    height: var(--orbit-end, 100svh);
+  }
+  .home .environment .chamber {
+    width: 100%;
+    aspect-ratio: 941/1672;
+    inset: auto 0 -7vw;
+    transform: none;
+    mask-image: linear-gradient(transparent, black 12% 91%, transparent 97%);
+    mask-composite: add;
+  }
+  .identity {
+    width: 100%;
+    padding: clamp(24px, 4svh, 42px) 0 8px;
+    text-align: center;
+  }
+  .identity .lb {
+    margin: 0 0 18px;
+    font-size: clamp(10px, 2.7vw, 12px);
+  }
+  .identity h1 {
+    font-size: clamp(64px, 18.5vw, 92px);
+    line-height: 0.95;
+  }
+  .identity h2 {
+    font-size: clamp(18px, 5.1vw, 26px);
+    text-wrap: balance;
+    margin-top: 20px;
+  }
+  .identity .lead {
+    font-size: 1rem;
+    line-height: 1.58;
+    text-wrap: pretty;
+    max-width: 42ch;
+    margin: 12px auto 0;
+  }
+  #home .identity .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 10px;
+    max-width: 410px;
+    margin: 22px auto 0;
+  }
+  #home .identity .btn {
+    min-height: 46px;
+    padding-inline: 6px;
+  }
+  #home .skills-band {
+    margin-top: var(--section);
+  }
+  #home .ab2 .row .btn {
+    padding-inline: 8px;
+  }
+  #home .cta .btn {
+    width: 100%;
+  }
+}
+@media (max-width: 375px) and (max-height: 700px) {
+  .identity {
+    padding: 14px 0 6px;
+  }
+  .identity .lb {
+    margin-bottom: 12px;
+  }
+  .identity h1 {
+    font-size: 55px;
+  }
+  .identity h2 {
+    margin-top: 12px;
+  }
+  .identity .lead {
+    font-size: 15px;
+    line-height: 1.44;
+    margin-top: 9px;
+  }
+  #home .identity .row {
+    margin-top: 15px;
+  }
+  .home {
+    --globe-size: calc(78vw + 16px);
+  }
+}
+@media (max-width: 339px) {
+  #home .ab2 .row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Project categories scroll independently of the document. */
+@media (max-width: 768px),
+  (max-width: 950px) and (max-height: 500px) and (pointer: coarse) {
+  #work .tb {
+    position: relative;
+    top: auto;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  #work .seg {
+    display: flex;
+    flex-wrap: nowrap;
+    max-width: 100%;
+    width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--bd) transparent;
+    gap: 8px;
+    padding: 4px 0 8px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+  #work .seg button {
+    flex: none;
+    font-size: 14px;
+    gap: 7px;
+    min-height: 44px;
+    padding: 0 13px;
+    border: 1px solid var(--bd);
+    border-radius: 24px;
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+  }
+  #work .seg button.on {
+    background: var(--fg);
+    color: var(--bg);
+    border-color: var(--fg);
+  }
+  #work .seg button:focus-visible {
+    outline-offset: -4px;
+  }
+  .seg-ind {
+    display: none;
+  }
+  #work .tb {
+    gap: 4px;
+    margin-bottom: 20px;
+  }
+  .gallery,
+  #home .features,
+  .index-list .pc,
+  .features .pc:only-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gallery .pc {
+    border: var(--line);
+    border-radius: 15px;
+    padding: 0;
+    background: color-mix(in srgb, var(--bg) 51%, transparent);
+  }
+  .gallery .pc .pb {
+    padding: 18px;
+  }
+  .gallery .pc .project-cover,
+  #home .features .pc:last-child .project-cover,
+  .features .pc:only-child .project-cover {
+    aspect-ratio: 1.84;
+    border-radius: 0;
+  }
+  .gallery .pc .mt {
+    flex-direction: column;
+    gap: 10px;
+    line-height: 1.45;
+  }
+  .gallery .pc .go {
+    opacity: 1;
+    transform: none;
+    color: var(--fg);
+    font: 550 15px var(--d);
+  }
+  .mbox {
+    max-height: calc(
+      100dvh - 2 * var(--inset) - env(safe-area-inset-top) -
+        env(safe-area-inset-bottom)
+    );
+  }
+  .mbox .mf,
+  .mbox .mf > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: 100%;
+  }
+  .mbox .mf > * {
+    grid-column: 1/-1;
+    text-align: center;
+  }
+  .mbox .mf .btn {
+    padding-inline: 5px;
+  }
+  .mbox .modal-bar {
+    z-index: 4;
+  }
+  #about {
+    padding-top: 30px;
+  }
+  #about .story p {
+    line-height: 1.7;
+    margin-top: 18px;
+    text-wrap: pretty;
+  }
+  #about h1 {
+    font-size: clamp(27px, 7.9vw, 40px);
+  }
+  #about .about-intro,
+  #about .bio,
+  #about .map-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .modules {
+    grid-auto-rows: 54px;
+    column-gap: 20%;
+  }
+  .modules svg {
+    width: 20%;
+    left: 40%;
+  }
+  .modules button {
+    font-size: clamp(12px, 3.5vw, 15px);
+    min-height: 44px;
+    overflow-wrap: anywhere;
+  }
+  .modules .hub {
+    width: 38px;
+    min-height: 38px;
+    font-size: 13px;
+  }
+  .module-detail {
+    padding: 16px;
+    min-width: 0;
+    border: var(--line);
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--bg) 58%, transparent);
+    overflow-wrap: anywhere;
+  }
+  .module-detail .btn {
+    width: 100%;
+  }
+  #transcript summary {
+    min-height: 44px;
+  }
+  #contact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .reach .channels {
+    max-width: none;
+    width: 100%;
+  }
+  .channels a,
+  .reach .phone {
+    display: flex;
+    align-items: center;
+    min-height: 54px;
+    gap: 14px;
+    padding-inline: 10px;
+  }
+  .reach .phone {
+    width: 100%;
+    border-bottom: var(--line);
+    font-weight: 500;
+    background: transparent;
+  }
+  #cf {
+    gap: 18px;
+    padding: clamp(15px, 4.5vw, 26px);
+    border: var(--line);
+    background: color-mix(in srgb, var(--bg) 51%, transparent);
+  }
+  #cf :is(input, textarea, select) {
+    font-size: max(16px, 1rem);
+    min-height: 48px;
+    padding-inline: 11px;
+    scroll-margin-block: 20px 15svh;
+  }
+  #cf .btn {
+    width: 100%;
+    min-height: 48px;
+  }
+}
+
+/* Shared career data is rendered once, in the layout for this viewport. */
+#contributions.milestones {
+  margin: 28px 0 36px;
+  border: 0;
+  padding: 0 0 0 23px;
+  gap: 0;
+}
+.milestone {
+  position: relative;
+  min-width: 0;
+  overflow-anchor: none;
+}
+.milestone:not(:last-child) {
+  padding-bottom: 16px;
+}
+.milestone .role-line {
+  position: absolute;
+  left: -17px;
+  top: 27px;
+  height: 100%;
+  width: 1px;
+  background: color-mix(in srgb, var(--gold) 75%, transparent);
+  transform-origin: top;
+}
+.milestone h2 button {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  text-align: left;
+  width: 100%;
+  min-height: 44px;
+  font: 500 1rem/1.4 var(--f);
+  color: var(--fg);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  border: var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  cursor: pointer;
+  scroll-margin-top: 8px;
+}
+.milestone button[aria-expanded="true"] {
+  border-color: color-mix(in srgb, var(--gold) 55%, var(--bd));
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--gold) 10%, var(--bg)),
+    var(--bg)
+  );
+}
+.milestone h2 button::after {
+  content: "";
+  position: absolute;
+  top: 21px;
+  right: 18px;
+  width: 9px;
+  height: 9px;
+  border: solid var(--gold);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transition: transform 0.25s;
+}
+.milestone h2 button[aria-expanded="true"]:after {
+  transform: rotate(225deg);
+  top: 25px;
+}
+.milestone .role-node {
+  position: absolute;
+  top: 20px;
+  left: -24px;
+  z-index: 1;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: var(--bg);
+}
+.milestone [aria-expanded="true"] .role-node {
+  background: var(--gold);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--gold) 60%, transparent);
+}
+.job-dates {
+  font: 550 0.84rem/1.6 var(--m);
+  padding-right: 18px;
+  color: var(--gold);
+}
+.job-title {
+  font: 600 clamp(19px, 5vw, 23px)/1.2 var(--d);
+  text-wrap: balance;
+}
+.job-company {
+  color: var(--mute);
+  font-size: 0.94rem;
+}
+.milestone-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.3s var(--ease),
+    opacity 0.25s;
+}
+.milestone-body[aria-hidden="false"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.milestone-body > div {
+  min-height: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.milestone-body > div > p:first-child {
+  margin: 18px 0 0;
+}
+#contributions .milestone .bl li {
+  padding-left: 18px;
+}
+#contributions .milestone .bl li:before {
+  width: 10px;
+}
+#contributions .milestone summary {
+  min-height: 46px;
+}
+.milestone .case-links {
+  display: grid;
+  margin: 10px 0 16px;
+  border-top: var(--line);
+}
+.milestone .case-links button {
+  border-bottom: var(--line);
+  padding: 12px 2px;
+  min-height: 46px;
+}
+.milestone :focus-visible {
+  outline-offset: -2px;
+}
+.all-projects {
+  width: 100%;
+  margin-top: 24px;
+}
+@media (max-width: 720px) {
+  .folio .view {
+    --space: 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .identity .lead,
+  .identity h2,
+  .identity .lb {
+    text-shadow: 0 0 6px var(--bg);
+  }
+  #work .tb {
+    margin: 22px 0 24px;
+    gap: 9px;
+  }
+  #work .index-heading {
+    margin: 34px 0 16px;
+  }
+  #work .gallery {
+    gap: 24px;
+  }
+  #work .pc {
+    background: color-mix(in srgb, var(--bg) 49%, transparent);
+    border-color: color-mix(in srgb, var(--mute) 42%, transparent);
+  }
+  #work .pc .pb {
+    background: linear-gradient(
+      100deg,
+      color-mix(in srgb, var(--bg) 38%, transparent),
+      transparent
+    );
+  }
+  #work .pc .mt {
+    gap: 14px;
+  }
+  #work .pc .go {
+    color: var(--gold);
+  }
+  .reach .channels a,
+  .reach .phone {
+    padding-inline: 8px 20px;
+  }
+  .reach .channels a .glyph:last-child {
+    background: var(--bg);
+    border-radius: 50%;
+    padding: 4px;
+    width: 29px;
+    height: 29px;
+  }
+  #cf {
+    background: linear-gradient(
+      110deg,
+      color-mix(in srgb, var(--bg) 62%, transparent),
+      color-mix(in srgb, var(--bg) 22%, transparent)
+    );
+  }
+  #cf :is(input, textarea, select) {
+    background: color-mix(in srgb, var(--surf) 92%, transparent);
+    border-color: color-mix(in srgb, var(--mute) 64%, transparent);
+  }
+  #cf .btn {
+    justify-content: center;
+  }
+  #about .story p,
+  .reach > p,
+  .career-heading p {
+    padding-right: clamp(12px, 4.5vw, 32px);
+  }
+  .milestone-body {
+    padding-right: clamp(14px, 6vw, 44px);
+    background: linear-gradient(
+      90deg,
+      transparent 30%,
+      color-mix(in srgb, var(--bg) 40%, transparent) 90%,
+      transparent
+    );
+  }
+  .milestone .case-links button {
+    text-shadow: 0 1px 4px var(--bg);
+  }
+  .reach .channels {
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--bg) 40%, transparent),
+      transparent 76%
+    );
+  }
+  #about .story h1 {
+    width: fit-content;
+  }
+  .story h1,
+  .prior,
+  #about .stack-columns,
+  .career-heading p {
+    background: radial-gradient(
+      ellipse at 68% 52%,
+      color-mix(in srgb, var(--bg) 33%, transparent),
+      transparent 72%
+    );
+  }
+  #about .story p,
+  .milestone-body p,
+  .milestone-body li {
+    line-height: 1.67;
+  }
+  .milestone h2 button {
+    background: color-mix(in srgb, var(--bg) 68%, transparent);
+  }
+  .milestone button[aria-expanded="true"] {
+    background: linear-gradient(
+      110deg,
+      color-mix(in srgb, var(--gold) 10%, var(--bg)),
+      color-mix(in srgb, var(--bg) 47%, transparent)
+    );
+  }
+}
+@media (min-width: 721px) and (max-width: 768px) {
+  .identity h1 {
+    font-size: 84px;
+  }
+  #home .identity {
+    padding-top: 16px;
+  }
+  #home .identity .row {
+    margin-top: 14px;
+  }
+}

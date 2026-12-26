@@ -35,13 +35,22 @@ export default function Contact({ onSubmit }) {
         <h2>Send a message</h2>
         <label>
           Name
-          <input id="n" required autoComplete="name" placeholder="Your name" />
+          <input
+            id="n"
+            enterKeyHint="next"
+            required
+            autoComplete="name"
+            placeholder="Your name"
+          />
         </label>
         <label>
           Email
           <input
             id="e"
             type="email"
+            inputMode="email"
+            enterKeyHint="next"
+            autoCapitalize="none"
             required
             autoComplete="email"
             placeholder="Your email address"

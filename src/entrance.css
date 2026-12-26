@@ -377,7 +377,7 @@ html.entrance-open {
   to {
     transform: translate3d(
       calc(65% * var(--direction)),
-      calc(7% * var(--direction)),
+      calc(var(--door-rise, 7%) * var(--direction)),
       0
     );
   }
@@ -482,5 +482,65 @@ html.entrance-open {
   .entrance .btn {
     padding-block: 6px;
     min-height: 44px;
+  }
+}
+
+/* Both doors sample the same viewport-sized scene before clipping.
+   Keep the curved arch and stair treads at their native aspect ratio.
+   Only the straight wall between them varies with the browser height. */
+@media (max-width: 768px) {
+  .portal-panel {
+    --door-rise: 0%;
+    inset: 0;
+    background: none;
+  }
+  .portal-wall,
+  .portal-floor {
+    display: none;
+  }
+  .portal-art {
+    position: absolute;
+    inset: 0;
+    border-image-source: url("/art/mobile/entrance.webp");
+    border-image-slice: 30% 0 23% fill;
+    border-image-width: 53.36vw 0 40.91vw;
+  }
+  .entrance .welcome {
+    width: min(66vw, 37svh, 340px);
+  }
+  .entrance:not(.departing) .btn {
+    width: min(65vw, 265px);
+    min-height: 48px;
+    border-radius: 13px;
+    background: linear-gradient(120deg, #0f383f, #09171e);
+    border: 1px solid #64f0ec;
+    box-shadow:
+      inset 0 1px #c5ffff29,
+      0 0 23px #00eada23;
+    font-weight: 550;
+  }
+  [data-pal="daylight"] .portal-art {
+    filter: url(#daylight-stone);
+  }
+  [data-pal="daylight"] .entrance .welcome {
+    color: var(--fg);
+  }
+  [data-pal="daylight"] .welcome text:last-child {
+    fill: var(--gold);
+  }
+  [data-pal="daylight"] .entrance-mark {
+    filter: invert(1) hue-rotate(180deg);
+  }
+  [data-pal="daylight"] .entrance:not(.departing) .btn {
+    background: var(--gold);
+    color: white;
+    border-color: #006663;
+    box-shadow: 0 8px 24px #005b6430;
+  }
+}
+@media (max-width: 768px) and (orientation: landscape) {
+  .portal-art {
+    border-image: none;
+    background: url("/art/mobile/entrance.webp") center 30% / cover;
   }
 }

@@ -66,6 +66,7 @@ export default function App({ initialPage = "home" }) {
       }
     };
     const click = (event) => {
+      if (!event.target.closest("header")) setMenuOpen(false);
       const a = event.target.closest("a[href]");
       if (
         !a ||
@@ -86,7 +87,8 @@ export default function App({ initialPage = "home" }) {
       document.getElementById("main-content").focus({ preventScroll: true });
     };
     const resize = () => {
-      if (innerWidth > 900) setMenuOpen(false);
+      if (!document.getElementById("mb")?.getClientRects().length)
+        setMenuOpen(false);
     };
     window.addEventListener("popstate", change);
     window.addEventListener("resize", resize);

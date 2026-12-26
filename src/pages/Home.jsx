@@ -94,7 +94,8 @@ export default function Home({ onOpen }) {
                     href="/Saptarshi_Dhibar_Resume.pdf"
                     download="Saptarshi_Dhibar_Resume.pdf"
                   >
-                    {"↓ Download resume"}
+                    <span className="resume-long">↓ Download resume</span>
+                    <span className="resume-short">↓ Resume</span>
                   </a>
                 </div>
               </div>

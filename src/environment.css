@@ -142,29 +142,6 @@
     transparent 96%
   );
 }
-@media (max-width: 720px) {
-  [data-pal="daylight"] .work .backdrop img {
-    object-position: 78% top;
-  }
-  [data-pal="daylight"] .about .environment {
-    --shade:
-      radial-gradient(ellipse 47% 21% at 76% 21%, #f7fbfc96, transparent),
-      radial-gradient(ellipse 60% 25% at 63% 91%, #f7fbfcb3, transparent);
-  }
-  [data-pal="daylight"] .experience .backdrop img {
-    object-position: 77% center;
-  }
-  [data-pal="daylight"] .experience .environment {
-    --shade: radial-gradient(
-      ellipse 59% 20% at 54% 38%,
-      #f7fbfcb3,
-      transparent
-    );
-  }
-  [data-pal="daylight"] .contact .environment {
-    --shade: linear-gradient(90deg, #f3f6f966 32%, transparent 79%);
-  }
-}
 [data-pal="daylight"] .chamber {
   filter: invert(1) hue-rotate(175deg) saturate(0.8);
   mix-blend-mode: multiply;
@@ -190,41 +167,7 @@
     background: var(--bg);
   }
 }
-@media (max-width: 700px) {
-  .chamber {
-    width: min(174vw, 108svh);
-    left: 50%;
-    top: 38px;
-    transform: translateX(-77%);
-    mask-image:
-      linear-gradient(transparent, black 9%, black 54%, transparent 93%),
-      linear-gradient(90deg, transparent, black 20%, black 93%, transparent);
-    mask-composite: intersect;
-  }
-  .home .environment {
-    background: var(--bg);
-    --shade: linear-gradient(transparent 30%, #03101499 54%, transparent);
-  }
-  [data-pal="daylight"] .home .environment {
-    --shade: linear-gradient(transparent 30%, #f3f6f9aa 55%, transparent);
-  }
-  .about .backdrop img,
-  .work .backdrop img {
-    object-position: 88% top;
-  }
-  .contact .backdrop img {
-    object-position: 25% center;
-  }
-  .contact .environment {
-    --shade: linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--bg) 80%, transparent),
-      color-mix(in srgb, var(--bg) 42%, transparent)
-    );
-  }
-}
-
-@media (min-width: 520px) and (max-height: 500px) and (orientation: landscape) {
+@media (min-width: 769px) and (max-height: 500px) and (orientation: landscape) {
   .chamber {
     width: min(110vw, 233svh);
     left: 78%;
@@ -250,5 +193,67 @@
       linear-gradient(90deg, transparent, black 15% 92%, transparent),
       linear-gradient(black 64%, transparent);
     mask-composite: intersect;
+  }
+}
+
+.environment .portrait-orbit {
+  display: none;
+}
+@media (max-width: 768px) {
+  /* The portrait edges are part of the artwork. Keep the ambient plane
+     independent of page length, browser chrome and scrolling content. */
+  .environment .desktop-orbit {
+    display: none;
+  }
+  .environment .portrait-orbit {
+    display: block;
+    stroke-width: 2.2;
+    stroke-dasharray: 5 46 30 310;
+  }
+  .shell .environment:after,
+  .shell .environment:before {
+    display: none;
+  }
+  .shell .backdrop img {
+    object-position: right center;
+  }
+  .shell.work .backdrop img {
+    object-position: center;
+    object-fit: fill;
+  }
+  .shell:not(.home) .environment {
+    height: 100lvh;
+  }
+  [data-pal="daylight"] .home .chamber {
+    filter: none;
+    mix-blend-mode: normal;
+  }
+  [data-pal="daylight"] .chamber img {
+    filter: url(#daylight-stone);
+  }
+  [data-pal="daylight"] .chamber svg {
+    stroke: var(--gold);
+    filter: drop-shadow(0 0 3px #05c3b8);
+  }
+  .shell .view:not(#home) {
+    text-shadow:
+      0 1px 4px var(--bg),
+      0 0 9px var(--bg);
+  }
+  .shell .view :is(.btn, button, .film, .org, .tg2) {
+    text-shadow: none;
+  }
+  .shell:not(.home) footer {
+    background: linear-gradient(
+      transparent,
+      color-mix(in srgb, var(--bg) 47%, transparent)
+    );
+    text-shadow: 0 0 5px var(--bg);
+  }
+}
+@media (max-width: 768px) and (orientation: landscape) {
+  .shell.work .backdrop img {
+    object-fit: cover;
+    object-position: 50% 12%;
   }
 }
